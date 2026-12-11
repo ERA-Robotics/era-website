@@ -331,6 +331,11 @@ button { font: inherit; color: inherit; }
 .row-copy .label { display: block; margin-bottom: 14px; font-size: 11px; }
 .row-visual { display: flex; justify-content: center; }
 .row-visual svg { width: min(220px, 100%); height: auto; }
+.row-visual img { width: min(200px, 100%); height: auto; transition: transform 0.5s var(--ease); }
+a.row:hover .row-visual img { transform: scale(1.05); }
+.row-compact { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.row-compact .row-title { font-size: clamp(1.6rem, 2.8vw, 2.6rem); }
+.row-compact .row-copy .index { margin-top: 14px; }
 .row-title {
   justify-self: end;
   text-align: right;
