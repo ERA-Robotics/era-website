@@ -19,7 +19,7 @@ export type Post = {
 };
 
 const cta =
-  "ERA Robotics supplies, deploys and supports PUDU robots across Sydney, Melbourne, Brisbane, Adelaide, Perth and Auckland. [Book a site assessment](/contact) or call **1300 372 268** to talk through your floors, layout and cleaning schedule.";
+  "ERA Robotics supplies, deploys and supports PUDU robots across [Sydney](/locations/sydney), [Melbourne](/locations/melbourne), [Brisbane](/locations/brisbane), [Adelaide](/locations/adelaide), [Perth](/locations/perth) and [Auckland](/locations/auckland). [Book a site assessment](/contact) or call **1300 372 268** to talk through your floors, layout and cleaning schedule.";
 
 export const posts: Post[] = [
   {
@@ -96,7 +96,7 @@ export const posts: Post[] = [
       { type: "h2", text: "When the numbers usually work" },
       {
         type: "p",
-        text: "In our experience the strongest cases share three things: **large open floor areas**, **cleaning every day or night**, and **routes that are mostly clear** at the time the robot runs. Warehouses, manufacturing floors, supermarkets, shopping centres, hospitals, universities and transport hubs tend to fit. Smaller, cluttered or mostly carpeted spaces can still work, but the model choice matters more. Our guide to [choosing a PUDU cleaning robot](/blog/choosing-a-pudu-cleaning-robot) covers which model suits which floor.",
+        text: "In our experience the strongest cases share three things: **large open floor areas**, **cleaning every day or night**, and **routes that are mostly clear** at the time the robot runs. [Warehouses](/industries/warehousing-logistics), [manufacturing floors](/industries/manufacturing), [supermarkets and shopping centres](/industries/retail-shopping-centres), [hospitals](/industries/healthcare-aged-care), universities and transport hubs tend to fit. Smaller, cluttered or mostly carpeted spaces can still work, but the model choice matters more. Our guide to [choosing a PUDU cleaning robot](/blog/choosing-a-pudu-cleaning-robot) covers which model suits which floor.",
       },
       { type: "h2", text: "Test the assumptions on your own floor" },
       {
@@ -290,7 +290,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "**Choose it for:** hotels, hospitals, commercial office buildings and residential towers.",
+        text: "**Choose it for:** [hotels](/industries/hospitality), [hospitals](/industries/healthcare-aged-care), [commercial office buildings](/industries/commercial-public-buildings) and residential towers.",
       },
       { type: "h2", text: "What to plan before go-live" },
       {

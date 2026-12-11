@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import PageHero from "@/components/PageHero";
-import { industries } from "@/components/content";
 import { deployments } from "@/components/caseStudies";
+import { industryPages } from "@/components/landing";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata, showDrafts } from "@/components/seo";
 
@@ -77,18 +77,18 @@ export default function DeploymentsPage() {
 
       <section className="section">
         <div className="shell">
-          <SectionHead title="Industries we serve" />
+          <SectionHead title="Industries we serve" href="/industries" linkLabel="All industries" />
           <div className="image-grid">
-            {industries.map((industry, index) => (
-              <div className="image-card" key={industry.title}>
+            {industryPages.map((industry, index) => (
+              <Link href={`/industries/${industry.slug}`} className="image-card" key={industry.slug}>
                 <div className="image-card-media">
-                  <Image src={industry.image} alt={industry.title} width={800} height={600} />
+                  <Image src={industry.image} alt={industry.name} width={800} height={600} />
                 </div>
                 <div className="image-card-copy">
                   <span className="index">/0.{index + 1}</span>
-                  <h3>{industry.title}</h3>
+                  <h3>{industry.name}</h3>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
