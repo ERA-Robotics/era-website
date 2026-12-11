@@ -60,7 +60,7 @@ export const industryPages: IndustryPage[] = [
     slug: "hospitality",
     name: "Hotels & Hospitality",
     short: "Hospitality",
-    image: "/industries/hospitality.webp",
+    image: "/scenes/restaurant-delivery.webp",
     seoTitle: "Hotel & Restaurant Robots: Delivery & Cleaning",
     seoDescription:
       "Delivery robots and robot vacuums for hotels, restaurants, clubs and venues in Australia and NZ. BellaBot Pro, FlashBot and MT1 Vac, deployed and supported by ERA.",
@@ -99,7 +99,7 @@ export const industryPages: IndustryPage[] = [
     slug: "healthcare-aged-care",
     name: "Healthcare & Aged Care",
     short: "Healthcare & aged care",
-    image: "/industries/healthcare.webp",
+    image: "/scenes/hospital-delivery.webp",
     seoTitle: "Delivery & Cleaning Robots for Hospitals & Aged Care",
     seoDescription:
       "Secure delivery robots and autonomous floor cleaners for hospitals, aged care homes and clinics in Australia and NZ. FlashBot, BellaBot Pro, CC1 Pro and SH1.",
@@ -138,7 +138,7 @@ export const industryPages: IndustryPage[] = [
     slug: "retail-shopping-centres",
     name: "Retail & Shopping Centres",
     short: "Retail & shopping centres",
-    image: "/industries/retail-shopping-centres.webp",
+    image: "/scenes/supermarket-cleaning.webp",
     seoTitle: "Supermarket & Shopping Centre Cleaning Robots",
     seoDescription:
       "Autonomous floor scrubbers for supermarkets, shopping centres and car parks, plus promotional robots for stores. CC1 Pro, BG1 and KettyBot Pro across Australia and NZ.",
@@ -178,7 +178,7 @@ export const industryPages: IndustryPage[] = [
     slug: "manufacturing",
     name: "Manufacturing",
     short: "Manufacturing",
-    image: "/industries/manufacturing.webp",
+    image: "/scenes/bg1-factory.webp",
     seoTitle: "Manufacturing Robots: AMRs & Floor Cleaning",
     seoDescription:
       "Autonomous mobile robots for material movement and robot sweepers for factory floors in Australia and NZ. T300, T600, MP2000 and MT1, deployed by ERA Robotics.",
@@ -218,7 +218,7 @@ export const industryPages: IndustryPage[] = [
     slug: "warehousing-logistics",
     name: "Warehousing & Logistics",
     short: "Warehousing & logistics",
-    image: "/industries/warehousing-logistics.webp",
+    image: "/scenes/mp2000-warehouse.webp",
     seoTitle: "Warehouse Robots: Pallet AMRs and Floor Scrubbers",
     seoDescription:
       "Autonomous pallet robots, AMRs and robot floor scrubbers for warehouses and distribution centres in Australia and NZ. MP2000, T600, MT1 Max and BG1 from ERA.",

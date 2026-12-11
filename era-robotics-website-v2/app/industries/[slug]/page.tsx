@@ -80,7 +80,7 @@ export default async function IndustryPage({ params }: Props) {
             <div className="landing-media" style={{ marginTop: 40 }}>
               <Image
                 src={industry.image}
-                alt={`Robots working in ${industry.short}`}
+                alt={`PUDU robot at work in ${industry.short.toLowerCase()}`}
                 width={1200}
                 height={900}
                 sizes="(max-width: 760px) 92vw, 46vw"

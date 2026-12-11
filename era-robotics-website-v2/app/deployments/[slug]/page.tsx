@@ -104,15 +104,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       <section className="section bordered-top">
         <div className="shell article-layout">
           <aside className="article-aside">
-            <div className="case-media" style={{ background: "var(--mist)" }}>
-              <Image
-                src={deployment.image}
-                alt={`PUDU ${deployment.robot}`}
-                width={720}
-                height={720}
-                priority
-              />
+            <div className="case-media case-media-scene">
+              <Image src={deployment.scene} alt="" width={720} height={720} sizes="(max-width: 1024px) 92vw, 30vw" priority />
+              <Image className="case-robot" src={deployment.image} alt={`PUDU ${deployment.robot}`} width={360} height={360} />
             </div>
+            <p className="scene-note">Representative environment, not the client&apos;s site.</p>
             <dl className="fact-list">
               <div>
                 <dt>Robot</dt>
@@ -198,8 +194,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             <div className="image-grid">
               {others.map((d) => (
                 <Link className="image-card" href={`/deployments/${d.slug}`} key={d.slug}>
-                  <div className="image-card-media" style={{ background: "var(--paper)" }}>
-                    <Image src={d.image} alt={`PUDU ${d.robot}`} width={800} height={600} style={{ objectFit: "contain" }} />
+                  <div className="image-card-media">
+                    <Image src={d.scene} alt={`${d.industry} environment`} width={800} height={600} />
                   </div>
                   <div className="image-card-copy">
                     <span className="index">/{d.number}</span>

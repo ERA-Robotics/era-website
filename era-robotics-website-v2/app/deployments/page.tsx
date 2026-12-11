@@ -31,13 +31,21 @@ export default function DeploymentsPage() {
         <div className="shell">
           {deployments.map((deployment) => (
             <article className="case" key={`${deployment.industry}-${deployment.robot}`}>
-              <div className="case-media" style={{ background: "var(--paper)" }}>
-                <span className="index">/{deployment.number}</span>
+              <div className="case-media case-media-scene">
                 <Image
-                  src={deployment.image}
-                  alt={`${deployment.robot} deployment in ${deployment.industry}`}
+                  src={deployment.scene}
+                  alt=""
                   width={720}
                   height={720}
+                  sizes="(max-width: 760px) 92vw, 40vw"
+                />
+                <span className="index">/{deployment.number}</span>
+                <Image
+                  className="case-robot"
+                  src={deployment.image}
+                  alt={`PUDU ${deployment.robot}`}
+                  width={360}
+                  height={360}
                 />
                 <div className="robot-tag">
                   Robot
