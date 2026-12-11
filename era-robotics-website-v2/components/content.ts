@@ -47,10 +47,10 @@ export const productLines = [
 ];
 
 export const industries = [
-  { title: "Retail & Supermarkets", image: "/scenes/cc1-supermarket.webp" },
+  { title: "Retail & Supermarkets", image: "/scenes/cc1-pro-aisle.webp" },
   { title: "Healthcare & Aged Care", image: "/scenes/hospital-delivery.webp" },
   { title: "Hotels & Hospitality", image: "/scenes/bellabot-restaurant.webp" },
   { title: "Warehousing & Logistics", image: "/scenes/mp2000-warehouse.webp" },
-  { title: "Manufacturing", image: "/scenes/bg1-factory.webp" },
+  { title: "Manufacturing", image: "/scenes/t600-factory.webp" },
   { title: "Commercial & Public Buildings", image: "/scenes/flashbot-lobby.webp" },
 ];

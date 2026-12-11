@@ -138,7 +138,7 @@ export const industryPages: IndustryPage[] = [
     slug: "retail-shopping-centres",
     name: "Retail & Shopping Centres",
     short: "Retail & shopping centres",
-    image: "/scenes/cc1-supermarket.webp",
+    image: "/scenes/cc1-pro-aisle.webp",
     seoTitle: "Supermarket & Shopping Centre Cleaning Robots",
     seoDescription:
       "Autonomous floor scrubbers for supermarkets, shopping centres and car parks, plus promotional robots for stores. CC1 Pro, BG1 and KettyBot Pro across Australia and NZ.",
@@ -178,7 +178,7 @@ export const industryPages: IndustryPage[] = [
     slug: "manufacturing",
     name: "Manufacturing",
     short: "Manufacturing",
-    image: "/scenes/bg1-factory.webp",
+    image: "/scenes/t600-factory.webp",
     seoTitle: "Manufacturing Robots: AMRs & Floor Cleaning",
     seoDescription:
       "Autonomous mobile robots for material movement and robot sweepers for factory floors in Australia and NZ. T300, T600, MP2000 and MT1, deployed by ERA Robotics.",
