@@ -8,6 +8,8 @@ import Logo from "@/components/Logo";
 const links = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
+  { label: "Industries", href: "/industries" },
+  { label: "Locations", href: "/locations" },
   { label: "Deployments", href: "/deployments" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

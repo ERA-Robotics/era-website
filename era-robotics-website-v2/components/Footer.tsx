@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import ContactBand from "@/components/ContactBand";
-import { phone, serviceCities } from "@/components/seo";
+import { phone } from "@/components/seo";
+import { cityPages, industryPages } from "@/components/landing";
 
 const columns = [
   {
@@ -18,16 +19,22 @@ const columns = [
     ],
   },
   {
+    title: "Industries",
+    links: industryPages.map((industry) => ({
+      label: industry.short.charAt(0).toUpperCase() + industry.short.slice(1),
+      href: `/industries/${industry.slug}`,
+    })),
+  },
+  {
+    title: "Locations",
+    links: cityPages.map((city) => ({ label: city.name, href: `/locations/${city.slug}` })),
+  },
+  {
     title: "Company",
     links: [
       { label: "Deployments", href: "/deployments" },
       { label: "About ERA", href: "/about" },
       { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
     ],
@@ -113,7 +120,7 @@ export default function Footer() {
         <div className="shell">
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} ERA Robotics Pty Ltd.</span>
-            <span>{serviceCities.map((city) => city.name).join(" · ")}</span>
+            <span>Australia &amp; New Zealand</span>
           </div>
         </div>
       </footer>
