@@ -7,30 +7,25 @@ import ContactBand from "@/components/ContactBand";
 
 const columns = [
   {
-    title: "Solutions",
+    title: "Products",
     links: [
-      { label: "All Solutions", href: "/solutions" },
-      { label: "Commercial Robotics", href: "/solutions#commercial-robotics" },
-      { label: "Deployment & Integration", href: "/solutions#deployment-integration" },
-      { label: "Physical AI", href: "/solutions#physical-ai" },
-      { label: "Edge Intelligence", href: "/solutions#edge-intelligence" },
-      { label: "Computer Vision", href: "/solutions#computer-vision" },
-    ],
-  },
-  {
-    title: "Explore",
-    links: [
-      { label: "Products", href: "/products" },
-      { label: "Industries", href: "/industries" },
-      { label: "Deployments", href: "/deployments" },
-      { label: "Resources", href: "/resources" },
+      { label: "Cleaning robotics", href: "/products#commercial-cleaning" },
+      { label: "Service & delivery", href: "/products#service-delivery" },
+      { label: "Industrial transport", href: "/products#industrial-delivery" },
+      { label: "ERA Intelligence Platform", href: "/products#intelligence-platform" },
     ],
   },
   {
     title: "Company",
     links: [
+      { label: "Deployments", href: "/deployments" },
       { label: "About ERA", href: "/about" },
       { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
     ],

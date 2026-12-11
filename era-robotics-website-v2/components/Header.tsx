@@ -6,16 +6,15 @@ import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 
 const links = [
-  { label: "Solutions", href: "/solutions" },
+  { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Industries", href: "/industries" },
   { label: "Deployments", href: "/deployments" },
   { label: "About", href: "/about" },
-  { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 function isActivePath(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

@@ -18,8 +18,8 @@ export default function ContactBand() {
           <Link href="/contact" className="btn btn-light">
             Talk to ERA
           </Link>
-          <Link href="/solutions" className="arrow-link">
-            Explore solutions <span aria-hidden="true">→</span>
+          <Link href="/products" className="arrow-link">
+            Explore products <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
