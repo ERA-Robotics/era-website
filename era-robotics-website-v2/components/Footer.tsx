@@ -33,6 +33,7 @@ const columns = [
     title: "Company",
     links: [
       { label: "Deployments", href: "/deployments" },
+      { label: "Insights", href: "/blog" },
       { label: "About ERA", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Privacy", href: "/privacy" },
