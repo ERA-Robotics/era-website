@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SectionHead from "@/components/SectionHead";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
@@ -162,16 +163,14 @@ export default function SolutionsPage() {
   return (
     <main>
       <PageHero
-        kicker="SOLUTIONS"
-        title="Robotics designed around real operations."
+        label="Solutions"
+        muted="Robotics designed"
+        title="around real operations."
         description="ERA Robotics delivers commercial robotics and deployment integration today, while developing the Physical AI, edge intelligence and computer vision capabilities that will shape connected robotic operations tomorrow."
       />
 
-      <nav
-        className="solutions-subnav"
-        aria-label="Solutions page navigation"
-      >
-        <div className="shell solutions-subnav-inner">
+      <nav className="subnav" aria-label="Solutions page navigation">
+        <div className="subnav-inner">
           {solutions.map((solution) => (
             <a href={`#${solution.id}`} key={solution.id}>
               {solution.title}
@@ -180,18 +179,15 @@ export default function SolutionsPage() {
         </div>
       </nav>
 
-      <section className="section solutions-intro-section">
+      <section className="section">
         <div className="shell">
-          <div className="section-heading-row">
-            <div>
-              <p className="kicker">AN INTEGRATED APPROACH</p>
-
-              <h2>
-                Technology matters. Operational fit matters more.
-              </h2>
-            </div>
-
-            <p className="section-copy">
+          <SectionHead title="An integrated approach" />
+          <div className="intro-block">
+            <p className="statement">
+              Technology matters.{" "}
+              <span className="muted">Operational fit matters more.</span>
+            </p>
+            <p className="lead">
               ERA combines robotic systems, deployment expertise and local
               operational support to create solutions that can work reliably
               inside real commercial and industrial environments.
@@ -200,42 +196,29 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="solutions-detail-section">
-        <div className="shell solutions-detail-list">
+      <section className="section bg-mist bordered-top" style={{ paddingTop: 0 }}>
+        <div className="shell">
           {solutions.map((solution) => (
-            <article
-              id={solution.id}
-              className="solution-detail"
-              key={solution.id}
-            >
-              <div className="solution-detail-heading">
-                <span>{solution.number}</span>
-
-                <div>
-                  <p className="solution-detail-label">{solution.label}</p>
-                  <h2>{solution.title}</h2>
-                </div>
+            <article id={solution.id} className="entry" key={solution.id}>
+              <div className="entry-head">
+                <span className="index">/0.{Number(solution.number)}</span>
+                <span className="label">{solution.label}</span>
+                <h2>{solution.title}</h2>
               </div>
-
-              <div className="solution-detail-body">
-                <p className="solution-detail-lead">{solution.body}</p>
-
-                <div className="solution-detail-capabilities">
-                  <h3>What this includes</h3>
-
-                  <ul>
-                    {solution.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+              <div className="entry-body">
+                <p>{solution.body}</p>
+                <div className="entry-lists single">
+                  <div>
+                    <h3>What this includes</h3>
+                    <ul>
+                      {solution.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-
-                <Link
-                  href={solution.href}
-                  className="solution-detail-link"
-                >
-                  {solution.linkLabel}
-                  <span aria-hidden="true">↗</span>
+                <Link href={solution.href} className="arrow-link">
+                  {solution.linkLabel} <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -243,28 +226,22 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="section section-alt solutions-workflow-section">
+      <section className="section">
         <div className="shell">
-          <div className="section-heading-row">
-            <div>
-              <p className="kicker">DEPLOYMENT WORKFLOW</p>
-
-              <h2>
-                From opportunity to operational system.
-              </h2>
-            </div>
-
-            <p className="section-copy">
-              Successful automation requires more than selecting a machine.
-              ERA follows a structured process covering assessment, design,
-              deployment, adoption and ongoing optimisation.
+          <SectionHead title="Deployment workflow" />
+          <div className="intro-block">
+            <p className="statement">
+              From opportunity to operational system.{" "}
+              <span className="muted">
+                A structured process covering assessment, design, deployment,
+                adoption and ongoing optimisation.
+              </span>
             </p>
           </div>
-
-          <div className="solutions-workflow-grid">
+          <div className="columns cols-3n">
             {workflow.map((step) => (
-              <article className="solutions-workflow-step" key={step.number}>
-                <span>{step.number}</span>
+              <article className="col" key={step.number}>
+                <span className="label">/{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </article>
@@ -273,79 +250,34 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="section solutions-approach-section">
+      <section className="section bg-mist bordered-top">
         <div className="shell">
-          <div className="solutions-approach">
-            <div className="solutions-approach-copy">
-              <p className="kicker">THE ERA APPROACH</p>
-
-              <h2>
-                A robot can automate a task.
-                <br />
-                An integrated system can improve an operation.
-              </h2>
-
-              <p>
-                ERA focuses on the full operational pathway—from identifying
-                the right use case to commissioning the system, supporting the
-                team and preparing the deployment for future intelligence.
-              </p>
-
-              <div className="button-row">
-                <Link href="/contact" className="pill pill-dark">
-                  Discuss Your Operation
-                </Link>
-
-                <Link href="/deployments" className="pill pill-outline-dark">
-                  Explore Deployments
-                </Link>
-              </div>
-            </div>
-
-            <div className="solutions-approach-panel">
-              <p className="solutions-approach-panel-label">
-                INTEGRATED DEPLOYMENT MODEL
-              </p>
-
-              <div className="solutions-approach-items">
-                {approachItems.map((item) => (
-                  <div className="solutions-approach-item" key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{item.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <SectionHead title="The ERA approach" />
+          <div className="intro-block">
+            <p className="statement">
+              A robot can automate a task.{" "}
+              <span className="muted">An integrated system can improve an operation.</span>
+            </p>
+            <p className="lead">
+              ERA focuses on the full operational pathway, from identifying the
+              right use case to commissioning the system, supporting the team
+              and preparing the deployment for future intelligence.
+            </p>
           </div>
-        </div>
-      </section>
-
-      <section className="section section-alt solutions-cta-section">
-        <div className="shell">
-          <div className="solutions-cta">
-            <div>
-              <p className="kicker">START WITH THE OPERATION</p>
-
-              <h2>
-                Identify the right automation opportunity.
-              </h2>
-
-              <p>
-                ERA can assess your environment, define a practical robotics
-                use case and build a structured pathway from evaluation to
-                deployment.
-              </p>
-            </div>
-
-            <div className="button-row">
-              <Link href="/contact" className="pill pill-light">
-                Talk to ERA
-              </Link>
-
-              <Link href="/industries" className="pill pill-outline">
-                Explore Industries
-              </Link>
-            </div>
+          <div className="columns cols-4">
+            {approachItems.map((item, index) => (
+              <article className="col" key={item.title}>
+                <span className="label">/0{index + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="actions">
+            <Link href="/contact" className="btn">Discuss your operation</Link>
+            <Link href="/deployments" className="arrow-link">
+              Explore deployments <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
