@@ -664,3 +664,17 @@ a.tile:hover .arrow { transform: translate(3px, -3px); }
   .subnav-inner { padding-left: var(--gutter); }
   .subnav { top: 85px; }
 }
+
+/* ---------- Responsive polish ---------- */
+
+.tile .entry-lists { gap: 0; }
+.sw-head .arrow-link { flex: none; white-space: nowrap; }
+@media (max-width: 760px) {
+  .sw-head + .columns { margin-top: 0; }
+  .sw-head + .columns > .col:first-child { border-top: 0; }
+}
+.hero.hero-light { min-height: max(100svh, 640px); }
+@media (min-width: 761px) and (max-width: 1080px) {
+  .tile-grid:not(.cols-2):not(.cols-4) > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tile-grid:not(.cols-2):not(.cols-4) > .tile:last-child:nth-child(odd) .tile-media { width: min(100%, 360px); margin-inline: auto; }
+}
