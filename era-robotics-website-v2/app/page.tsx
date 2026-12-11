@@ -2,6 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import { productLines } from "@/components/content";
+import { pageMetadata } from "@/components/seo";
+
+export const metadata = {
+  ...pageMetadata({
+    title: "Commercial Robotics in Australia & New Zealand",
+    description:
+      "ERA Robotics deploys commercial cleaning, service, delivery, industrial and outdoor robots across Australia and New Zealand, with local deployment and support.",
+    path: "/",
+  }),
+  title: { absolute: "ERA Robotics | Commercial Robotics in Australia & New Zealand" },
+};
 
 const deployments = [
   {

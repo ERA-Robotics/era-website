@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "Learn how ERA Robotics collects, uses, stores and protects personal information.",
-  alternates: {
-    canonical: "/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy | ERA Robotics",
-    description:
-      "Learn how ERA Robotics collects, uses, stores and protects personal information.",
-    url: "/privacy",
-    type: "website",
-  },
-};
+  path: "/privacy",
+});
 
 const lastUpdated = "22 July 2026";
 

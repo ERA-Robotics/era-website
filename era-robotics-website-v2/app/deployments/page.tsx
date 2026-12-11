@@ -4,12 +4,15 @@ import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import PageHero from "@/components/PageHero";
 import { industries } from "@/components/content";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "Real-world Deployments | ERA Robotics",
+export const metadata: Metadata = pageMetadata({
+  title: "Robot Deployments & Case Studies in Australia",
   description:
-    "Explore how ERA Robotics supports manufacturing, healthcare, education, hospitality, retail, public facilities and professional cleaning operations across Australia.",
-};
+    "See how ERA Robotics deploys cleaning, service and delivery robots in manufacturing, healthcare, education, hospitality, retail and public facilities across Australia.",
+  path: "/deployments",
+});
 
 const deployments = [
   {
@@ -18,7 +21,7 @@ const deployments = [
     category: "Healthcare & Advanced Manufacturing",
     title: "Autonomous cleaning in a highly controlled production environment.",
     robot: "CC1",
-    image: "/products/cc1.png",
+    image: "/products/cc1.webp",
     description:
       "A commercial cleaning robot was deployed within a pharmaceutical manufacturing facility to support scheduled floor cleaning across operational areas, internal corridors and shared spaces.",
     challenge:
@@ -37,7 +40,7 @@ const deployments = [
     category: "Large-scale Industrial Operations",
     title: "Large-area autonomous cleaning for an active production facility.",
     robot: "MT1",
-    image: "/products/mt1.png",
+    image: "/products/mt1.webp",
     description:
       "MT1 was introduced into a major food manufacturing environment to support the cleaning of large internal floor areas surrounding production and logistics operations.",
     challenge:
@@ -56,7 +59,7 @@ const deployments = [
     category: "Public Facilities & Culture",
     title: "Consistent cleaning across high-traffic public spaces.",
     robot: "CC1",
-    image: "/products/cc1.png",
+    image: "/products/cc1.webp",
     description:
       "CC1 supports routine cleaning within a major public museum, operating across open visitor areas where pedestrian movement and daily conditions continually change.",
     challenge:
@@ -75,7 +78,7 @@ const deployments = [
     category: "Education",
     title: "Autonomous floor care for a dynamic campus environment.",
     robot: "CC1 Pro",
-    image: "/products/cc1-pro.png",
+    image: "/products/cc1-pro.webp",
     description:
       "CC1 Pro supports cleaning operations at a major Australian university, where classrooms, corridors and common spaces experience changing traffic levels throughout the day.",
     challenge:
@@ -94,7 +97,7 @@ const deployments = [
     category: "Hospitality",
     title: "Autonomous vacuuming designed around the guest experience.",
     robot: "MT1 Vac",
-    image: "/products/mt1-vac.png",
+    image: "/products/mt1-vac.webp",
     description:
       "MT1 Vac was deployed within a premium Melbourne hotel to support routine vacuuming across large carpeted areas and public-facing hospitality spaces.",
     challenge:
@@ -113,7 +116,7 @@ const deployments = [
     category: "Customer Engagement",
     title: "Interactive robotics supporting in-store marketing activities.",
     robot: "BellaBot Pro",
-    image: "/products/bellabot-pro.png",
+    image: "/products/bellabot-pro.webp",
     description:
       "BellaBot Pro was used within a regional supermarket to support promotional activities, attract customer attention and create a more interactive in-store experience.",
     challenge:
@@ -132,7 +135,7 @@ const deployments = [
     category: "Facility Management",
     title: "Practical cleaning technology for teams operating across Australia.",
     robot: "SH1",
-    image: "/products/sh1.png",
+    image: "/products/sh1.webp",
     description:
       "SH1 is used by facility management providers and professional cleaning companies across Australia to improve daily floor-cleaning productivity across a wide range of commercial environments.",
     challenge:
@@ -150,6 +153,7 @@ const deployments = [
 export default function DeploymentsPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Deployments", path: "/deployments" }])} />
       <PageHero
         label="Deployments"
         muted="Robotics at work"

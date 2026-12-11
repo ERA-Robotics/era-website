@@ -6,3 +6,23 @@
 /case-studies/ /deployments 301
 /resources /about 301
 /resources/ /about 301
+
+# Product and industry images moved from PNG to WebP
+/products/bellabot-pro.png /products/bellabot-pro.webp 301
+/products/bg1-series.png /products/bg1-series.webp 301
+/products/cc1-pro.png /products/cc1-pro.webp 301
+/products/cc1.png /products/cc1.webp 301
+/products/flashbot.png /products/flashbot.webp 301
+/products/kettybot-pro.png /products/kettybot-pro.webp 301
+/products/mt1-max.png /products/mt1-max.webp 301
+/products/mt1-vac.png /products/mt1-vac.webp 301
+/products/mt1.png /products/mt1.webp 301
+/products/sh1.png /products/sh1.webp 301
+/products/t300.png /products/t300.webp 301
+/products/t600-series.png /products/t600-series.webp 301
+/industries/corporate-public-sector.png /industries/corporate-public-sector.webp 301
+/industries/healthcare.png /industries/healthcare.webp 301
+/industries/hospitality.png /industries/hospitality.webp 301
+/industries/manufacturing.png /industries/manufacturing.webp 301
+/industries/retail-shopping-centres.png /industries/retail-shopping-centres.webp 301
+/industries/warehousing-logistics.png /industries/warehousing-logistics.webp 301

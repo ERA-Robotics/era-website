@@ -5,7 +5,7 @@ export const productLines = [
     title: "Autonomous cleaning",
     body: "Scrubbing, sweeping, vacuuming and mopping robots for retail, healthcare, education, hospitality and large industrial floors.",
     models: "ET1 · CC1 Series · SH1 · MT1 Series · BG1 Series",
-    image: "/products/cc1-pro.png",
+    image: "/products/cc1-pro.webp",
   },
   {
     id: "service-delivery",
@@ -13,7 +13,7 @@ export const productLines = [
     title: "Service & delivery",
     body: "Food, item and secure multi-floor delivery robots that work alongside staff in hotels, restaurants, hospitals and retail.",
     models: "BellaBot · KettyBot Pro · PuduBot 2 · HolaBot · FlashBot",
-    image: "/products/bellabot-pro.png",
+    image: "/products/bellabot-pro.webp",
   },
   {
     id: "industrial-delivery",
@@ -21,7 +21,7 @@ export const productLines = [
     title: "Industrial transport",
     body: "Autonomous material movement and pallet handling for factories, warehouses and distribution centres, with payloads up to 2 tonnes.",
     models: "T300 · T600 Series · MP2000",
-    image: "/products/t300.png",
+    image: "/products/t300.webp",
   },
   {
     id: "outdoor",
@@ -42,10 +42,10 @@ export const productLines = [
 ];
 
 export const industries = [
-  { title: "Retail & Supermarkets", image: "/industries/retail-shopping-centres.png" },
-  { title: "Healthcare & Aged Care", image: "/industries/healthcare.png" },
-  { title: "Hotels & Hospitality", image: "/industries/hospitality.png" },
-  { title: "Warehousing & Logistics", image: "/industries/warehousing-logistics.png" },
-  { title: "Manufacturing", image: "/industries/manufacturing.png" },
-  { title: "Commercial & Public Buildings", image: "/industries/corporate-public-sector.png" },
+  { title: "Retail & Supermarkets", image: "/industries/retail-shopping-centres.webp" },
+  { title: "Healthcare & Aged Care", image: "/industries/healthcare.webp" },
+  { title: "Hotels & Hospitality", image: "/industries/hospitality.webp" },
+  { title: "Warehousing & Logistics", image: "/industries/warehousing-logistics.webp" },
+  { title: "Manufacturing", image: "/industries/manufacturing.webp" },
+  { title: "Commercial & Public Buildings", image: "/industries/corporate-public-sector.webp" },
 ];

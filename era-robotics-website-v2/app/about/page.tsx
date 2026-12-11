@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import SectionHead from "@/components/SectionHead";
 import PageHero from "@/components/PageHero";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "About ERA Robotics | Commercial Robotics & Physical AI",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us: Robotics Integrator for Australia & NZ",
   description:
     "ERA Robotics is an Australia-based robotics integrator delivering commercial robotics, deployment and lifecycle support across Australia and New Zealand.",
-};
+  path: "/about",
+});
 
 const steps = [
   {
@@ -48,6 +51,7 @@ const direction = [
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbJsonLd([{ name: "About", path: "/about" }])} />
       <PageHero
         label="About ERA"
         muted="Practical robotics"

@@ -4,14 +4,18 @@ export const dynamic = "force-static";
 
 const baseUrl = "https://erarobotics.ai";
 
+// Set at build time, so every deploy tells search engines the pages were refreshed.
+const lastModified = new Date();
+const legalUpdated = new Date("2026-07-22");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/products`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/deployments`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/products`, lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/deployments`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/about`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/privacy`, lastModified: legalUpdated, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${baseUrl}/terms`, lastModified: legalUpdated, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
