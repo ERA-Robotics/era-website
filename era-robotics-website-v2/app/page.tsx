@@ -25,9 +25,13 @@ export default function Home() {
   return (
     <main>
       <section className="hero">
-        <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="hero-video"
+          src="/hero.webp"
+          alt="Two MP2000 autonomous pallet robots in a warehouse"
+          fetchPriority="high"
+        />
         <div className="hero-shade" aria-hidden="true" />
 
         <div className="shell hero-content">
