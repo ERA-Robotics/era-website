@@ -29,7 +29,7 @@ export const productLines = [
     title: "Robotic mowing",
     body: "Electric robotic mowers that cut, collect and move between zones on their own, for campuses, parks, golf courses and sports fields.",
     models: "GT3 · GT5 · GT7",
-    image: "/products/gt-series.webp",
+    image: "/products/gt5.webp",
   },
 ];
 
