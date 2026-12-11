@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import SectionHead from "@/components/SectionHead";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Real-world Deployments | ERA Robotics",
@@ -184,148 +186,67 @@ const advantages = [
 
 export default function DeploymentsPage() {
   return (
-    <main className="deployments-page">
-      <section className="deployments-hero">
-        <div className="deployments-container deployments-hero-grid">
-          <div className="deployments-hero-copy">
-            <span className="deployments-eyebrow">
-              REAL-WORLD DEPLOYMENTS
-            </span>
-
-            <h1>
-              Robotics delivering value
-              <span> in real environments.</span>
-            </h1>
-
-            <p>
-              From advanced manufacturing and education to hospitality,
-              retail and public facilities, ERA Robotics helps organisations
-              deploy intelligent automation with confidence.
-            </p>
-
-            <div className="deployments-hero-actions">
-              <Link href="/contact" className="deployments-button-primary">
-                Discuss your facility
-                <span aria-hidden="true">↗</span>
-              </Link>
-
-              <Link href="/products" className="deployments-button-secondary">
-                Explore our products
-              </Link>
-            </div>
-          </div>
-
-          <div className="deployments-hero-visual">
-            <div className="deployments-orbit deployments-orbit-one" />
-            <div className="deployments-orbit deployments-orbit-two" />
-
-            <div className="deployments-hero-robot">
-              <Image
-                src="/products/cc1-pro.png"
-                alt="ERA Robotics commercial cleaning robot"
-                width={760}
-                height={760}
-                priority
-              />
-            </div>
-
-            <div className="deployments-floating-card deployments-floating-card-top">
-              <span>AUSTRALIA</span>
-              <strong>Local deployment</strong>
-            </div>
-
-            <div className="deployments-floating-card deployments-floating-card-bottom">
-              <span>MULTI-INDUSTRY</span>
-              <strong>Commercial operations</strong>
-            </div>
-          </div>
+    <main>
+      <PageHero
+        label="Real-world deployments"
+        muted="Robotics delivering value"
+        title="in real environments."
+        description="From advanced manufacturing and education to hospitality, retail and public facilities, ERA Robotics helps organisations deploy intelligent automation with confidence."
+      >
+        <div className="actions">
+          <Link href="/contact" className="btn">Discuss your facility</Link>
+          <Link href="/products" className="arrow-link">
+            Explore our products <span aria-hidden="true">→</span>
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
-      <section className="deployments-intro">
-        <div className="deployments-container deployments-intro-grid">
-          <div>
-            <span className="deployments-section-label">
-              DEPLOYMENT HIGHLIGHTS
-            </span>
-          </div>
-
-          <div>
-            <h2>
+      <section className="section bg-mist bordered-top">
+        <div className="shell">
+          <SectionHead title="Deployment highlights" />
+          <div className="intro-block" style={{ paddingBottom: 64 }}>
+            <p className="statement">
               Designed for the environments where work actually happens.
-            </h2>
-
-            <p>
+            </p>
+            <p className="lead">
               Every facility presents different workflows, floor conditions,
               operating hours and safety requirements. Our role extends beyond
               supplying hardware: we help assess, deploy, train and support
               robotics solutions within real commercial operations.
             </p>
           </div>
-        </div>
-      </section>
 
-      <section className="deployments-showcase">
-        <div className="deployments-container">
-          {deployments.map((deployment, index) => (
-            <article
-              className={`deployment-case ${
-                index % 2 === 1 ? "deployment-case-reverse" : ""
-              }`}
-              key={`${deployment.industry}-${deployment.robot}`}
-            >
-              <div className="deployment-case-visual">
-                <div className="deployment-case-number">
-                  {deployment.number}
-                </div>
-
-                <div className="deployment-image-glow" />
-
+          {deployments.map((deployment) => (
+            <article className="case" key={`${deployment.industry}-${deployment.robot}`}>
+              <div className="case-media" style={{ background: "var(--paper)" }}>
+                <span className="index">/{deployment.number}</span>
                 <Image
                   src={deployment.image}
                   alt={`${deployment.robot} deployment in ${deployment.industry}`}
                   width={720}
                   height={720}
-                  className="deployment-case-image"
                 />
-
-                <div className="deployment-robot-label">
-                  <span>ROBOTIC SOLUTION</span>
+                <div className="robot-tag">
+                  Robotic solution
                   <strong>{deployment.robot}</strong>
                 </div>
               </div>
-
-              <div className="deployment-case-content">
-                <div className="deployment-case-heading">
-                  <span>{deployment.category}</span>
-                  <h2>{deployment.industry}</h2>
-                  <h3>{deployment.title}</h3>
+              <div className="case-body">
+                <span className="label">{deployment.category}</span>
+                <h2>{deployment.industry}</h2>
+                <h3>{deployment.title}</h3>
+                <p className="body">{deployment.description}</p>
+                <div className="case-detail">
+                  <h4>The challenge</h4>
+                  <p>{deployment.challenge}</p>
                 </div>
-
-                <p className="deployment-case-description">
-                  {deployment.description}
-                </p>
-
-                <div className="deployment-detail">
-                  <span>01</span>
-                  <div>
-                    <h4>The operational challenge</h4>
-                    <p>{deployment.challenge}</p>
-                  </div>
+                <div className="case-detail">
+                  <h4>The solution</h4>
+                  <p>{deployment.solution}</p>
                 </div>
-
-                <div className="deployment-detail">
-                  <span>02</span>
-                  <div>
-                    <h4>The solution</h4>
-                    <p>{deployment.solution}</p>
-                  </div>
-                </div>
-
-                <div className="deployment-applications">
-                  <span>Applications</span>
-
-                  <div>
+                <div className="case-detail">
+                  <h4>Applications</h4>
+                  <div className="chips">
                     {deployment.applications.map((application) => (
                       <span key={application}>{application}</span>
                     ))}
@@ -337,78 +258,45 @@ export default function DeploymentsPage() {
         </div>
       </section>
 
-      <section className="deployments-industries">
-        <div className="deployments-container">
-          <div className="deployments-section-heading">
-            <span className="deployments-section-label">
-              INDUSTRIES WE SERVE
-            </span>
-
-            <h2>One robotics partner. Multiple operating environments.</h2>
-
-            <p>
-              ERA Robotics supports organisations across complex public,
-              commercial and industrial facilities.
+      <section className="section">
+        <div className="shell">
+          <SectionHead title="Industries we serve" />
+          <div className="intro-block">
+            <p className="statement">
+              One robotics partner.{" "}
+              <span className="muted">Multiple operating environments.</span>
             </p>
           </div>
-
-          <div className="deployments-industry-grid">
+          <div className="tile-grid cols-4">
             {industries.map((industry, index) => (
-              <div className="deployments-industry-card" key={industry}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{industry}</h3>
-                <div aria-hidden="true">↗</div>
-              </div>
+              <Link href="/industries" className="tile" key={industry} style={{ minHeight: 180 }}>
+                <div className="tile-top">
+                  <span className="index">/0.{index + 1}</span>
+                  <span className="arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3 style={{ marginTop: "auto", paddingTop: 48 }}>{industry}</h3>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="deployments-advantages">
-        <div className="deployments-container">
-          <div className="deployments-section-heading">
-            <span className="deployments-section-label">
-              WHY ERA ROBOTICS
-            </span>
-
-            <h2>Technology supported by real deployment capability.</h2>
+      <section className="section bg-mist bordered-top">
+        <div className="shell">
+          <SectionHead title="Why ERA Robotics" />
+          <div className="intro-block">
+            <p className="statement">
+              Technology supported by real deployment capability.
+            </p>
           </div>
-
-          <div className="deployments-advantage-grid">
+          <div className="columns cols-4">
             {advantages.map((advantage) => (
-              <article
-                className="deployments-advantage-card"
-                key={advantage.title}
-              >
-                <span>{advantage.number}</span>
+              <article className="col" key={advantage.title}>
+                <span className="label">/{advantage.number}</span>
                 <h3>{advantage.title}</h3>
                 <p>{advantage.description}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="deployments-cta">
-        <div className="deployments-container">
-          <div className="deployments-cta-inner">
-            <div>
-              <span className="deployments-section-label">
-                START A CONVERSATION
-              </span>
-
-              <h2>What could autonomous robotics do for your facility?</h2>
-
-              <p>
-                Speak with our team about your environment, operational
-                requirements and the most suitable deployment pathway.
-              </p>
-            </div>
-
-            <Link href="/contact" className="deployments-cta-button">
-              Book a consultation
-              <span aria-hidden="true">↗</span>
-            </Link>
           </div>
         </div>
       </section>
