@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!deployment) return {};
   const where = deployment.caseStudy?.location ? ` in ${deployment.caseStudy.location}` : "";
   return pageMetadata({
-    title: `${deployment.robot} Case Study: ${deployment.industry}${where}`,
+    title: deployment.caseStudy?.seoTitle ?? `${deployment.robot} Case Study: ${deployment.industry}${where}`,
     description: deployment.description.slice(0, 158),
     path: `/deployments/${deployment.slug}`,
     image: { url: deployment.image, width: 720, height: 720, alt: `${deployment.robot} robot` },
@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               <div>
                 <dt>Robot</dt>
                 <dd>
-                  <Link href={`/products#${deployment.productId}`}>PUDU {deployment.robot}</Link>
+                  <Link href={`/products#${deployment.productId}`}>{deployment.robot}</Link>
                 </dd>
               </div>
               <div>
