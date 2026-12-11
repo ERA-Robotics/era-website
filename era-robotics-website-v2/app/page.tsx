@@ -83,7 +83,7 @@ export default function Home() {
 
           <div className="rows">
             {productLines.map((line, index) => (
-              <Link href={`/products#${line.id}`} className="row" key={line.id}>
+              <Link href={`/products#${line.id}`} className="row row-text" key={line.id}>
                 <div className="row-copy">
                   <span className="label">{line.label}</span>
                   <p>{line.body}</p>
