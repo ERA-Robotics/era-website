@@ -7,7 +7,7 @@ import SectionHead from "@/components/SectionHead";
 export const metadata: Metadata = {
   title: "Commercial Robotics Products | ERA Robotics Australia",
   description:
-    "Explore ERA Robotics commercial cleaning robots, service and delivery robots, industrial delivery robots, and the ERA Intelligence Platform.",
+    "Explore ERA Robotics commercial cleaning robots, service and delivery robots, industrial and pallet robots, robotic mowers, quadruped robots and the ERA Intelligence Platform.",
 };
 
 type Product = {
@@ -25,6 +25,29 @@ type Product = {
 };
 
 const cleaningProducts: Product[] = [
+  {
+    id: "et1",
+    name: "ET1",
+    eyebrow: "Compact AI scrubber-dryer",
+    title: "Big-robot cleaning in a compact footprint.",
+    description:
+      "A compact 4-in-1 cleaning robot for smaller sites, with hot-water scrubbing and a fully automated self-cleaning station.",
+    image: "/products/et1.webp",
+    imageAlt: "PUDU ET1 compact autonomous scrubber-dryer robot",
+    features: [
+      "Scrubbing, sweeping, vacuuming and dust mopping",
+      "Fits through 50 cm aisles and under 60 cm tables",
+      "85°C hot-water scrubbing, dry in one pass",
+      "8-in-1 self-cleaning station (optional)",
+    ],
+    applications: [
+      "Convenience and grocery stores",
+      "Restaurants and cafés",
+      "Hotel corridors and lobbies",
+      "Offices and residential buildings",
+    ],
+    tone: "blue",
+  },
   {
     id: "cc1",
     name: "CC1",
@@ -172,23 +195,23 @@ const mtSeries: Product[] = [
 const bg1Product: Product = {
   id: "bg1-series",
   name: "BG1 Series",
-  eyebrow: "Outdoor grounds maintenance",
-  title: "Autonomous maintenance beyond the building.",
+  eyebrow: "Large-area autonomous scrubbing",
+  title: "Heavy-duty scrubbing for the biggest floors.",
   description:
-    "A robotic grounds-maintenance platform designed to extend autonomous facility operations into outdoor environments.",
+    "An AI-native large scrubbing robot for 2,500 to 10,000+ m² sites. BG1 Pro adds extra scrubbing power for spaces such as car parks.",
   image: "/products/bg1-series.png",
-  imageAlt: "PUDU BG1 Series autonomous outdoor grounds maintenance robot",
+  imageAlt: "PUDU BG1 Series large-area autonomous scrubbing robot",
   features: [
-    "Autonomous outdoor operation",
-    "Intelligent route planning",
-    "Large-area coverage",
+    "Built for 2,500 to 10,000+ m²",
+    "Stubborn stain scrubbing",
+    "BG1 Pro for car parks and heavy soiling",
     "Fleet-ready deployment",
   ],
   applications: [
-    "Commercial campuses",
-    "Public facilities",
-    "Education campuses",
-    "Hospitality grounds",
+    "Car parks",
+    "Warehouses and factories",
+    "Shopping centres",
+    "Transport hubs",
   ],
   tone: "green",
 };
@@ -315,6 +338,83 @@ const industrialProducts: Product[] = [
     ],
     tone: "cyan",
   },
+  {
+    id: "mp2000",
+    name: "MP2000",
+    eyebrow: "Autonomous pallet handling",
+    title: "Two-tonne pallet moves, without the forklift driver.",
+    description:
+      "An AI-native floor-to-floor pallet robot that maps a site in minutes and needs no reflectors, floor markers or site retrofit.",
+    image: "/products/mp2000.webp",
+    imageAlt: "Two PUDU MP2000 autonomous pallet handling robots in a warehouse",
+    imageClassName: "product-photo",
+    features: [
+      "Up to 2,000 kg payload",
+      "Fork entry in about 20 seconds",
+      "Works in 2.0 m right-angle stacking aisles",
+      "Up to 12 hours of operation",
+    ],
+    applications: [
+      "Warehousing and e-commerce",
+      "Manufacturing",
+      "Loading docks",
+      "Express logistics",
+    ],
+    tone: "amber",
+  },
+];
+
+const outdoorProducts: Product[] = [
+  {
+    id: "gt-series",
+    name: "GT Series",
+    eyebrow: "Autonomous commercial mowing",
+    title: "Robotic mowers for campuses, parks and sports turf.",
+    description:
+      "Three electric robotic mowers, from the compact GT3 to the GT7 precision reel mower for golf courses and sports fields.",
+    image: "/products/gt-series.webp",
+    imageAlt: "PUDU GT Series autonomous robotic mower on a lawn",
+    imageClassName: "product-photo",
+    features: [
+      "GT3, GT5 and GT7 models",
+      "±2.5 cm RTK, LiDAR and vision positioning",
+      "Mows, collects clippings and auto-dumps",
+      "IP66 all-metal chassis, remote fleet management",
+    ],
+    applications: [
+      "Corporate and education campuses",
+      "Parks and resorts",
+      "Golf courses",
+      "Sports fields",
+    ],
+    tone: "green",
+  },
+];
+
+const generalProducts: Product[] = [
+  {
+    id: "d5",
+    name: "D5 Series",
+    eyebrow: "Industrial quadruped robot",
+    title: "A four-legged robot for places wheels can't go.",
+    description:
+      "An industry-grade autonomous quadruped for inspection, security and logistics, with voice and gesture control.",
+    image: "/products/d5.webp",
+    imageAlt: "PUDU D5 industrial autonomous quadruped robot",
+    features: [
+      "360° perception with dual 3D LiDAR",
+      "Climbs 25 cm steps and 30° slopes",
+      "IP67, operates from -20°C to 55°C",
+      "Add-ons for inspection and delivery",
+    ],
+    applications: [
+      "Security patrols",
+      "Site inspection",
+      "Logistics",
+      "Research",
+    ],
+    tone: "violet",
+  },
 ];
 
 function ProductShowcase({
@@ -361,6 +461,7 @@ function ProductShowcase({
         <Image
           src={product.image}
           alt={product.imageAlt}
+          className={product.imageClassName}
           width={1200}
           height={1200}
           sizes="(max-width: 760px) 92vw, 48vw"
@@ -415,6 +516,8 @@ export default function ProductsPage() {
           <a href="#commercial-cleaning">Cleaning</a>
           <a href="#service-delivery">Service</a>
           <a href="#industrial-delivery">Industrial</a>
+          <a href="#outdoor">Outdoor</a>
+          <a href="#general-robotics">Quadruped</a>
           <a href="#intelligence-platform">Platform</a>
         </div>
       </nav>
@@ -423,7 +526,7 @@ export default function ProductsPage() {
         id="commercial-cleaning"
         title="01 · Commercial cleaning robotics"
         statement="Autonomous cleaning for real-world facilities."
-        muted="A portfolio spanning compact professional equipment, autonomous floor care and large-area robotic sweeping."
+        muted="From the compact ET1 to large-area scrubbing and sweeping. Also available: CC1 Pro Disc, CC1 self-cleaning station and the SH1 upright scrubber."
         mist
       >
         {cleaningProducts.map((product, index) => (
@@ -462,7 +565,7 @@ export default function ProductsPage() {
         </div>
 
         <div style={{ marginTop: 64 }}>
-          <ProductShowcase product={bg1Product} index={3} reverse />
+          <ProductShowcase product={bg1Product} index={4} reverse />
         </div>
       </ProductLine>
 
@@ -470,7 +573,7 @@ export default function ProductsPage() {
         id="service-delivery"
         title="02 · Service and delivery robotics"
         statement="Autonomous delivery with a human-facing experience."
-        muted="Robotic platforms for hospitality, retail, healthcare and secure multi-floor building operations."
+        muted="For hospitality, retail, healthcare and multi-floor buildings. Also available: BellaBot, PuduBot 2, HolaBot and FlashBot Max."
       >
         {serviceProducts.map((product, index) => (
           <ProductShowcase key={product.id} product={product} index={index} reverse={index % 2 === 1} />
@@ -481,7 +584,7 @@ export default function ProductsPage() {
         id="industrial-delivery"
         title="03 · Industrial delivery robotics"
         statement="Material movement designed around production."
-        muted="Autonomous industrial transport for factories, warehouses, distribution centres and production workflows."
+        muted="Autonomous transport and pallet handling for factories, warehouses and distribution centres."
         mist
       >
         {industrialProducts.map((product, index) => (
@@ -489,9 +592,32 @@ export default function ProductsPage() {
         ))}
       </ProductLine>
 
+      <ProductLine
+        id="outdoor"
+        title="04 · Outdoor robotics"
+        statement="Grounds care that runs itself."
+        muted="Electric robotic mowers that map the site, cut, collect and move between zones on their own."
+      >
+        {outdoorProducts.map((product, index) => (
+          <ProductShowcase key={product.id} product={product} index={index} />
+        ))}
+      </ProductLine>
+
+      <ProductLine
+        id="general-robotics"
+        title="05 · General-purpose robotics"
+        statement="Legged robots for rough terrain."
+        muted="Quadruped platforms for inspection, security and logistics in all weather."
+        mist
+      >
+        {generalProducts.map((product, index) => (
+          <ProductShowcase key={product.id} product={product} index={index} reverse />
+        ))}
+      </ProductLine>
+
       <section id="intelligence-platform" className="section bg-night" style={{ scrollMarginTop: 140 }}>
         <div className="shell">
-          <SectionHead title="04 · ERA Intelligence Platform" />
+          <SectionHead title="06 · ERA Intelligence Platform" />
           <div className="intro-block">
             <h2 className="display">
               <span className="muted" style={{ color: "rgba(255,255,255,0.45)" }}>Monitor. Analyse.</span>
