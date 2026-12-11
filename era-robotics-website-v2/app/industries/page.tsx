@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SectionHead from "@/components/SectionHead";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
@@ -186,16 +187,14 @@ export default function IndustriesPage() {
   return (
     <main>
       <PageHero
-        kicker="INDUSTRIES"
-        title="Automation shaped around the environment."
+        label="Industries"
+        muted="Automation shaped"
+        title="around the environment."
         description="ERA Robotics deploys autonomous cleaning, service and item delivery, and industrial material-movement systems across complex operating environments."
       />
 
-      <nav
-        className="industries-subnav"
-        aria-label="Industries page navigation"
-      >
-        <div className="shell industries-subnav-inner">
+      <nav className="subnav" aria-label="Industries page navigation">
+        <div className="subnav-inner">
           {industries.map((industry) => (
             <a href={`#${industry.id}`} key={industry.id}>
               {industry.title}
@@ -204,60 +203,44 @@ export default function IndustriesPage() {
         </div>
       </nav>
 
-      <section className="section industries-intro-section">
+      <section className="section">
         <div className="shell">
-          <div className="section-heading-row">
-            <div>
-              <p className="kicker">ROBOTICS FOR REAL OPERATIONS</p>
-
-              <h2>
-                Different environments require different robotic systems.
-              </h2>
-            </div>
-
-            <p className="section-copy">
-              ERA evaluates site conditions, traffic, workflows, safety
-              requirements and operational objectives before selecting and
-              deploying the right robotics solution.
+          <SectionHead title="Robotics for real operations" />
+          <div className="intro-block">
+            <p className="statement">
+              Different environments require different robotic systems.{" "}
+              <span className="muted">
+                ERA evaluates site conditions, traffic, workflows, safety
+                requirements and operational objectives before selecting and
+                deploying the right solution.
+              </span>
             </p>
           </div>
         </div>
       </section>
 
-      <section className="industries-detail-section">
-        <div className="shell industries-detail-list">
+      <section className="section bg-mist bordered-top" style={{ paddingTop: 0 }}>
+        <div className="shell">
           {industries.map((industry) => (
-            <article
-              id={industry.id}
-              className="industry-detail"
-              key={industry.id}
-            >
-              <div className="industry-detail-heading">
-                <span>{industry.number}</span>
-
-                <div>
-                  <p className="industry-detail-label">INDUSTRY</p>
-                  <h2>{industry.title}</h2>
-                </div>
+            <article id={industry.id} className="entry" key={industry.id}>
+              <div className="entry-head">
+                <span className="index">/{industry.number}</span>
+                <span className="label">Industry</span>
+                <h2>{industry.title}</h2>
               </div>
-
-              <div className="industry-detail-body">
-                <p className="industry-detail-lead">{industry.body}</p>
-
-                <div className="industry-detail-columns">
+              <div className="entry-body">
+                <p>{industry.body}</p>
+                <div className="entry-lists">
                   <div>
                     <h3>Operational priorities</h3>
-
                     <ul>
                       {industry.priorities.map((priority) => (
                         <li key={priority}>{priority}</li>
                       ))}
                     </ul>
                   </div>
-
                   <div>
                     <h3>ERA capabilities</h3>
-
                     <ul>
                       {industry.capabilities.map((capability) => (
                         <li key={capability}>{capability}</li>
@@ -265,13 +248,8 @@ export default function IndustriesPage() {
                     </ul>
                   </div>
                 </div>
-
-                <Link
-                  href={`/contact?industry=${industry.id}`}
-                  className="industry-detail-link"
-                >
-                  Discuss {industry.title}
-                  <span aria-hidden="true">↗</span>
+                <Link href={`/contact?industry=${industry.id}`} className="arrow-link">
+                  Discuss {industry.title} <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>
@@ -279,31 +257,23 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="section section-alt industries-selection-section">
+      <section className="section">
         <div className="shell">
-          <div className="industries-selection">
-            <div>
-              <p className="kicker">NOT SURE WHERE TO START?</p>
-
-              <h2>Start with the workflow, not the machine.</h2>
-
-              <p>
+          <SectionHead title="Not sure where to start?" />
+          <div className="intro-block">
+            <p className="statement">
+              Start with the workflow, not the machine.{" "}
+              <span className="muted">
                 ERA can assess your site, identify suitable automation
-                opportunities and define a practical deployment pathway for
-                cleaning, service and item delivery, or industrial material
-                movement.
-              </p>
-            </div>
-
-            <div className="button-row">
-              <Link href="/contact" className="pill pill-light">
-                Talk to ERA
-              </Link>
-
-              <Link href="/solutions" className="pill pill-outline">
-                Explore Solutions
-              </Link>
-            </div>
+                opportunities and define a practical deployment pathway.
+              </span>
+            </p>
+          </div>
+          <div className="actions">
+            <Link href="/contact" className="btn">Talk to ERA</Link>
+            <Link href="/solutions" className="arrow-link">
+              Explore solutions <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
