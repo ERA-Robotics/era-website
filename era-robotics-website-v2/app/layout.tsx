@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { ogImage, organizationJsonLd } from "@/components/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -48,10 +50,6 @@ export const metadata: Metadata = {
     "New Zealand",
   ],
 
-  alternates: {
-    canonical: "/",
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -71,12 +69,14 @@ export const metadata: Metadata = {
     siteName: "ERA Robotics",
     locale: "en_AU",
     type: "website",
+    images: [ogImage],
   },
 
   twitter: {
     card: "summary_large_image",
     title: "ERA Robotics | Commercial Robotics & Physical AI",
     description: "Engineering intelligence for the physical world.",
+    images: [ogImage.url],
   },
 
   icons: {
@@ -126,6 +126,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
       </head>
       <body className="site-body">
+        <JsonLd data={organizationJsonLd} />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-PK53BJ8W"
