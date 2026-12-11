@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import { productLines } from "@/components/content";
+import LogoMarquee from "@/components/LogoMarquee";
 
 const deployments = [
   {
@@ -66,6 +67,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <LogoMarquee />
 
       <section className="section bg-mist bordered-top">
         <div className="shell">
