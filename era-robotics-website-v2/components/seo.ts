@@ -130,3 +130,45 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function faqJsonLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+}
+
+type ServiceSchema = {
+  name: string;
+  description: string;
+  path: string;
+  serviceTypes: string[];
+  areaServed: object | object[];
+  audience?: string;
+};
+
+/** A Service offered by ERA, linked to the Organization defined in the root layout. */
+export function serviceJsonLd({ name, description, path, serviceTypes, areaServed, audience }: ServiceSchema) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteUrl}${path}#service`,
+    name,
+    description,
+    url: `${siteUrl}${path}`,
+    serviceType: serviceTypes,
+    provider: { "@type": "Organization", "@id": organizationId, name: siteName, url: siteUrl },
+    areaServed,
+    ...(audience ? { audience: { "@type": "BusinessAudience", name: audience } } : {}),
+  };
+}
+
+export const countriesServed = [
+  { "@type": "Country", name: "Australia" },
+  { "@type": "Country", name: "New Zealand" },
+];

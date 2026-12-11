@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { cityPages, industryPages } from "@/components/landing";
 
 export const dynamic = "force-static";
 
@@ -13,6 +14,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/products`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/deployments`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/industries`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    ...industryPages.map((industry) => ({
+      url: `${baseUrl}/industries/${industry.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: `${baseUrl}/locations`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    ...cityPages.map((city) => ({
+      url: `${baseUrl}/locations/${city.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/privacy`, lastModified: legalUpdated, changeFrequency: "yearly", priority: 0.3 },
