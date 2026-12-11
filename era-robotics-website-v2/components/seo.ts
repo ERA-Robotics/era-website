@@ -93,6 +93,7 @@ export const organizationJsonLd = {
       "@id": organizationId,
       name: siteName,
       legalName: "ERA Robotics Pty Ltd",
+      taxID: "17 672 715 847",
       url: siteUrl,
       logo: `${siteUrl}/web-app-manifest-512x512.png`,
       image: `${siteUrl}/og-image.jpg`,
