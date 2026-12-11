@@ -12,6 +12,8 @@ const columns = [
       { label: "Cleaning robotics", href: "/products#commercial-cleaning" },
       { label: "Service & delivery", href: "/products#service-delivery" },
       { label: "Industrial transport", href: "/products#industrial-delivery" },
+      { label: "Robotic mowing", href: "/products#outdoor" },
+      { label: "Quadruped robots", href: "/products#general-robotics" },
       { label: "ERA Intelligence Platform", href: "/products#intelligence-platform" },
     ],
   },
