@@ -29,8 +29,8 @@ export const posts: Post[] = [
       "A step-by-step way to estimate payback on a commercial cleaning robot for your Australian site, using your own labour hours, floor area and cleaning schedule.",
     category: "Buying guide",
     published: "2026-12-11",
-    image: "/products/cc1-pro.webp",
-    imageAlt: "PUDU CC1 Pro autonomous commercial cleaning robot",
+    image: "/scenes/bg1-supermarket.webp",
+    imageAlt: "PUDU BG1 autonomous scrubber cleaning a supermarket produce aisle",
     tags: ["cleaning robots", "ROI", "facility management"],
     body: [
       {
@@ -113,8 +113,8 @@ export const posts: Post[] = [
       "A plain-English comparison of PUDU's commercial cleaning robots, from the compact ET1 to the BG1 Series, and which floors and sites each one suits.",
     category: "Product guide",
     published: "2026-12-11",
-    image: "/products/mt1.webp",
-    imageAlt: "PUDU MT1 AI-powered robotic sweeper",
+    image: "/scenes/bg1-warehouse.webp",
+    imageAlt: "PUDU BG1 autonomous scrubber cleaning a warehouse aisle",
     tags: ["cleaning robots", "PUDU", "product comparison"],
     body: [
       {
@@ -184,8 +184,8 @@ export const posts: Post[] = [
       "Ten things to check before deploying an autonomous cleaning robot: floors, Wi-Fi, charging, water, doors, lifts, schedules, safety and staff training.",
     category: "Operations",
     published: "2026-12-11",
-    image: "/industries/corporate-public-sector.webp",
-    imageAlt: "Large commercial building interior suited to autonomous floor cleaning",
+    image: "/scenes/bg1-factory.webp",
+    imageAlt: "PUDU BG1 autonomous scrubber working on a factory floor",
     tags: ["cleaning robots", "deployment", "facility management"],
     body: [
       {
@@ -257,8 +257,8 @@ export const posts: Post[] = [
       "How restaurants, hotels and hospitals choose between PUDU's BellaBot Pro, KettyBot Pro and FlashBot delivery robots, and what to plan before deployment.",
     category: "Product guide",
     published: "2026-12-11",
-    image: "/products/bellabot-pro.webp",
-    imageAlt: "PUDU BellaBot Pro service and delivery robot",
+    image: "/scenes/flashbot-lobby.webp",
+    imageAlt: "PUDU FlashBot delivery robots in a building lift lobby",
     tags: ["delivery robots", "hospitality", "PUDU"],
     body: [
       {

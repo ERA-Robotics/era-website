@@ -749,6 +749,8 @@ a.tile:hover .arrow { transform: translate(3px, -3px); }
   .post-featured { grid-template-columns: 1fr; }
   .article-cover { aspect-ratio: 4 / 3; }
   .prose { font-size: 16px; }
+}
+
 /* ---------- Industry and city landing pages ---------- */
 
 .landing-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--mist); }
@@ -781,3 +783,24 @@ a.tile:hover .arrow { transform: translate(3px, -3px); }
 @media (max-width: 760px) {
   .link-lists { grid-template-columns: 1fr; }
 }
+
+/* ---------- Scene photos and deployment panels ---------- */
+.post-featured-media img, .article-cover img { padding: 0; object-fit: cover; }
+.post-card .image-card-media img { object-fit: cover; }
+.case-panel { aspect-ratio: 4 / 3; background: #1f2427; color: #fff; }
+.case-panel .index, .case-panel .robot-tag { color: rgba(255, 255, 255, 0.6); }
+.case-panel .robot-tag strong { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+.case-panel-sector { position: absolute; top: 20px; right: 22px; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.case-panel-card { position: relative; display: flex; align-items: flex-end; padding: 22px; }
+.case-panel-card strong { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 500; letter-spacing: -0.03em; }
+
+/* Deployment photos (illustrative, never the client's site) */
+.case-media-wrap { position: sticky; top: 120px; align-self: start; }
+.case-media-wrap .case-media { position: relative; top: 0; }
+.case-photo { aspect-ratio: 4 / 3; overflow: hidden; background: #1f2427; }
+.case-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.case-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 45%), linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 25%); pointer-events: none; }
+.case-photo .index, .case-photo .robot-tag { z-index: 1; color: rgba(255, 255, 255, 0.75); }
+.case-photo .robot-tag strong { color: #fff; }
+.scene-note { margin-top: 10px; color: var(--ink-muted); font-size: 12px; }
+@media (max-width: 760px) { .case-media-wrap { position: relative; top: 0; } }

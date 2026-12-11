@@ -15,7 +15,6 @@ const columns = [
       { label: "Service & delivery", href: "/products#service-delivery" },
       { label: "Industrial transport", href: "/products#industrial-delivery" },
       { label: "Robotic mowing", href: "/products#outdoor" },
-      { label: "Quadruped robots", href: "/products#general-robotics" },
     ],
   },
   {

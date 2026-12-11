@@ -29,23 +29,15 @@ export const productLines = [
     title: "Robotic mowing",
     body: "Electric robotic mowers that cut, collect and move between zones on their own, for campuses, parks, golf courses and sports fields.",
     models: "GT3 · GT5 · GT7",
-    image: "/products/gt-series.webp",
-  },
-  {
-    id: "general-robotics",
-    label: "General-purpose robotics",
-    title: "Quadruped robots",
-    body: "All-weather legged robots for inspection, security patrols and logistics where wheels can't go.",
-    models: "D5 Series",
-    image: "/products/d5.webp",
+    image: "/products/gt5.webp",
   },
 ];
 
 export const industries = [
-  { title: "Retail & Supermarkets", image: "/industries/retail-shopping-centres.webp" },
-  { title: "Healthcare & Aged Care", image: "/industries/healthcare.webp" },
-  { title: "Hotels & Hospitality", image: "/industries/hospitality.webp" },
-  { title: "Warehousing & Logistics", image: "/industries/warehousing-logistics.webp" },
-  { title: "Manufacturing", image: "/industries/manufacturing.webp" },
-  { title: "Commercial & Public Buildings", image: "/industries/corporate-public-sector.webp" },
+  { title: "Retail & Supermarkets", image: "/scenes/cc1-pro-aisle.webp" },
+  { title: "Healthcare & Aged Care", image: "/scenes/hospital-delivery.webp" },
+  { title: "Hotels & Hospitality", image: "/scenes/bellabot-restaurant.webp" },
+  { title: "Warehousing & Logistics", image: "/scenes/mp2000-warehouse.webp" },
+  { title: "Manufacturing", image: "/scenes/t600-factory.webp" },
+  { title: "Commercial & Public Buildings", image: "/scenes/flashbot-lobby.webp" },
 ];

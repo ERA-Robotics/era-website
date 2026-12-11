@@ -29,7 +29,6 @@ export const robots: Record<string, RobotRef> = {
   "t600-series": { id: "t600-series", name: "T600 Series", image: "/products/t600-series.webp", kind: "600 kg industrial AMR" },
   mp2000: { id: "mp2000", name: "MP2000", image: "/products/mp2000.webp", kind: "Autonomous pallet robot" },
   "gt-series": { id: "gt-series", name: "GT Series", image: "/products/gt-series.webp", kind: "Robotic mower" },
-  d5: { id: "d5", name: "D5 Series", image: "/products/d5.webp", kind: "Quadruped robot" },
 };
 
 export type Faq = { q: string; a: string };
@@ -60,7 +59,7 @@ export const industryPages: IndustryPage[] = [
     slug: "hospitality",
     name: "Hotels & Hospitality",
     short: "Hospitality",
-    image: "/industries/hospitality.webp",
+    image: "/scenes/bellabot-restaurant.webp",
     seoTitle: "Hotel & Restaurant Robots: Delivery & Cleaning",
     seoDescription:
       "Delivery robots and robot vacuums for hotels, restaurants, clubs and venues in Australia and NZ. BellaBot Pro, FlashBot and MT1 Vac, deployed and supported by ERA.",
@@ -99,7 +98,7 @@ export const industryPages: IndustryPage[] = [
     slug: "healthcare-aged-care",
     name: "Healthcare & Aged Care",
     short: "Healthcare & aged care",
-    image: "/industries/healthcare.webp",
+    image: "/scenes/hospital-delivery.webp",
     seoTitle: "Delivery & Cleaning Robots for Hospitals & Aged Care",
     seoDescription:
       "Secure delivery robots and autonomous floor cleaners for hospitals, aged care homes and clinics in Australia and NZ. FlashBot, BellaBot Pro, CC1 Pro and SH1.",
@@ -138,7 +137,7 @@ export const industryPages: IndustryPage[] = [
     slug: "retail-shopping-centres",
     name: "Retail & Shopping Centres",
     short: "Retail & shopping centres",
-    image: "/industries/retail-shopping-centres.webp",
+    image: "/scenes/cc1-pro-aisle.webp",
     seoTitle: "Supermarket & Shopping Centre Cleaning Robots",
     seoDescription:
       "Autonomous floor scrubbers for supermarkets, shopping centres and car parks, plus promotional robots for stores. CC1 Pro, BG1 and KettyBot Pro across Australia and NZ.",
@@ -178,7 +177,7 @@ export const industryPages: IndustryPage[] = [
     slug: "manufacturing",
     name: "Manufacturing",
     short: "Manufacturing",
-    image: "/industries/manufacturing.webp",
+    image: "/scenes/t600-factory.webp",
     seoTitle: "Manufacturing Robots: AMRs & Floor Cleaning",
     seoDescription:
       "Autonomous mobile robots for material movement and robot sweepers for factory floors in Australia and NZ. T300, T600, MP2000 and MT1, deployed by ERA Robotics.",
@@ -218,7 +217,7 @@ export const industryPages: IndustryPage[] = [
     slug: "warehousing-logistics",
     name: "Warehousing & Logistics",
     short: "Warehousing & logistics",
-    image: "/industries/warehousing-logistics.webp",
+    image: "/scenes/mp2000-warehouse.webp",
     seoTitle: "Warehouse Robots: Pallet AMRs and Floor Scrubbers",
     seoDescription:
       "Autonomous pallet robots, AMRs and robot floor scrubbers for warehouses and distribution centres in Australia and NZ. MP2000, T600, MT1 Max and BG1 from ERA.",
@@ -257,14 +256,14 @@ export const industryPages: IndustryPage[] = [
     slug: "commercial-public-buildings",
     name: "Commercial & Public Buildings",
     short: "Commercial & public buildings",
-    image: "/industries/corporate-public-sector.webp",
+    image: "/scenes/flashbot-lobby.webp",
     seoTitle: "Robots for Offices, Campuses and Public Buildings",
     seoDescription:
-      "Cleaning, delivery, mowing and patrol robots for offices, universities, museums, councils and public facilities in Australia and NZ, deployed by ERA Robotics.",
+      "Cleaning, delivery and mowing robots for offices, universities, museums, councils and public facilities in Australia and NZ, deployed by ERA Robotics.",
     heroMuted: "Robots for offices, campuses",
     heroTitle: "and public buildings.",
     heroDescription:
-      "Consistent floor care, mail and parcel delivery, grounds mowing and patrols for buildings that are open to many people every day.",
+      "Consistent floor care, mail and parcel delivery and grounds mowing for buildings that are open to many people every day.",
     introTitle: "Presentation standards, every single day.",
     intro: [
       "Offices, universities, museums, libraries and council buildings are judged by how they look and feel to the people who use them. They have long corridors, mixed carpet and hard floors, and foot traffic that changes through the day.",
@@ -274,7 +273,6 @@ export const industryPages: IndustryPage[] = [
       { title: "Lobbies, corridors and common areas", body: "4-in-1 cleaning robots switch between carpet and hard floor and clean around visitors." },
       { title: "Mail and parcel delivery", body: "FlashBot takes the lift and delivers to floors and offices in secure compartments." },
       { title: "Campus and park grounds", body: "Electric robotic mowers cut and collect on schedule across campuses, parks and sports fields." },
-      { title: "Patrols and inspection", body: "Quadruped robots patrol perimeters and inspect plant rooms where wheels can't go." },
     ],
     recommended: [
       { robot: "cc1", why: "Scrubbing, sweeping, vacuuming and dust mopping in one robot for mixed floors." },
