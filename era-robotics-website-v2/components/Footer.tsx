@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/Logo";
 import ContactBand from "@/components/ContactBand";
+import { phone, serviceCities } from "@/components/seo";
 
 const columns = [
   {
@@ -52,6 +53,10 @@ export default function Footer() {
             <p>
               ERA Robotics deploys commercial robotic systems across Australia
               and New Zealand while building toward the future of Physical AI.
+            </p>
+            <p className="footer-contact">
+              <a href={`tel:${phone.e164}`}>{phone.display}</a>
+              <a href="mailto:hello@erarobotics.ai">hello@erarobotics.ai</a>
             </p>
             <div className="footer-social">
               <a
@@ -108,7 +113,7 @@ export default function Footer() {
         <div className="shell">
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} ERA Robotics Pty Ltd.</span>
-            <span>Australia &amp; New Zealand</span>
+            <span>{serviceCities.map((city) => city.name).join(" · ")}</span>
           </div>
         </div>
       </footer>
