@@ -119,7 +119,7 @@ export default function Footer() {
 
         <div className="shell">
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} ERA Robotics Pty Ltd.</span>
+            <span>© {new Date().getFullYear()} ERA Robotics Pty Ltd. ABN 17 672 715 847</span>
             <span>Australia &amp; New Zealand</span>
           </div>
         </div>

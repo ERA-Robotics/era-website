@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
 });
 
-const lastUpdated = "22 July 2026";
+const lastUpdated = "11 December 2026";
 
 export default function TermsPage() {
   return (
@@ -57,7 +57,8 @@ export default function TermsPage() {
               <h2>1. About these terms</h2>
               <p>
                 These Terms of Use govern access to and use of the website
-                operated by ERA Robotics Pty Ltd (&ldquo;ERA Robotics&rdquo;,
+                operated by ERA Robotics Pty Ltd (ABN 17 672 715 847)
+                (&ldquo;ERA Robotics&rdquo;,
                 &ldquo;ERA&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; or
                 &ldquo;our&rdquo;).
               </p>
@@ -421,6 +422,7 @@ export default function TermsPage() {
               </p>
               <div className="legal-contact-card">
                 <p><strong>ERA Robotics Pty Ltd</strong></p>
+                <p>ABN 17 672 715 847</p>
                 <p>Victoria, Australia</p>
                 <p>
                   Contact us through our <Link href="/contact">online contact page</Link>.

@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const lastUpdated = "22 July 2026";
+const lastUpdated = "11 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -57,8 +57,8 @@ export default function PrivacyPage() {
               <h2>1. About this policy</h2>
 
               <p>
-                This Privacy Policy explains how ERA Robotics Pty Ltd
-                (&ldquo;ERA Robotics&rdquo;, &ldquo;ERA&rdquo;,
+                This Privacy Policy explains how ERA Robotics Pty Ltd (ABN 17
+                672 715 847) (&ldquo;ERA Robotics&rdquo;, &ldquo;ERA&rdquo;,
                 &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;)
                 collects, holds, uses and discloses personal information.
               </p>
@@ -80,6 +80,13 @@ export default function PrivacyPage() {
                 Where applicable, we handle personal information in accordance
                 with the Privacy Act 1988 (Cth) and the Australian Privacy
                 Principles.
+              </p>
+
+              <p>
+                Where we collect or hold personal information in connection
+                with our activities in New Zealand, we also handle it in
+                accordance with the Privacy Act 2020 (NZ) and its Information
+                Privacy Principles.
               </p>
             </section>
 
@@ -459,7 +466,9 @@ export default function PrivacyPage() {
                 If you are not satisfied with our response and the Privacy Act
                 applies, you may be able to contact the Office of the Australian
                 Information Commissioner for further information or to make a
-                complaint.
+                complaint. For matters covered by the New Zealand Privacy Act
+                2020, you may contact the Office of the Privacy Commissioner
+                (New Zealand).
               </p>
             </section>
 
@@ -505,6 +514,8 @@ export default function PrivacyPage() {
                 <p>
                   <strong>ERA Robotics Pty Ltd</strong>
                 </p>
+
+                <p>ABN 17 672 715 847</p>
 
                 <p>Australia</p>
 
