@@ -2,6 +2,17 @@ import type { Metadata } from "next";
 
 export const siteUrl = "https://erarobotics.ai";
 export const siteName = "ERA Robotics";
+
+export const phone = { display: "1300 372 268", e164: "+611300372268" };
+export const email = "hello@erarobotics.ai";
+export const serviceCities = [
+  { name: "Sydney", country: "AU" },
+  { name: "Melbourne", country: "AU" },
+  { name: "Brisbane", country: "AU" },
+  { name: "Adelaide", country: "AU" },
+  { name: "Perth", country: "AU" },
+  { name: "Auckland", country: "NZ" },
+];
 export const ogImage = {
   url: "/og-image.jpg",
   width: 1200,
@@ -60,10 +71,27 @@ export const organizationJsonLd = {
       image: `${siteUrl}/og-image.jpg`,
       description:
         "ERA Robotics deploys commercial robotic systems across Australia and New Zealand, including autonomous cleaning, service and delivery, industrial transport, robotic mowing and quadruped robots.",
-      email: "hello@erarobotics.ai",
+      email,
+      telephone: phone.e164,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: phone.e164,
+        email,
+        areaServed: ["AU", "NZ"],
+        availableLanguage: ["English"],
+      },
       areaServed: [
         { "@type": "Country", name: "Australia" },
         { "@type": "Country", name: "New Zealand" },
+        ...serviceCities.map((city) => ({
+          "@type": "City",
+          name: city.name,
+          containedInPlace: {
+            "@type": "Country",
+            name: city.country === "AU" ? "Australia" : "New Zealand",
+          },
+        })),
       ],
       knowsAbout: [
         "Commercial cleaning robots",
