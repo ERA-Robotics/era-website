@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { visiblePosts } from "@/components/blog";
+import { deployments } from "@/components/caseStudies";
 
 export const dynamic = "force-static";
 
@@ -13,6 +15,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/products`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/deployments`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    // Only published content: drafts are noindex and never listed.
+    ...visiblePosts(false).map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.updated ?? post.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...deployments
+      .filter((d) => d.caseStudy)
+      .map((d) => ({
+        url: `${baseUrl}/deployments/${d.slug}`,
+        lastModified,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      })),
     { url: `${baseUrl}/about`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/privacy`, lastModified: legalUpdated, changeFrequency: "yearly", priority: 0.3 },

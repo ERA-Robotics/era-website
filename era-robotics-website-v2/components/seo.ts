@@ -26,35 +26,62 @@ type PageSeo = {
   description: string;
   /** Path of the page, e.g. "/products". */
   path: string;
+  /** Share image; defaults to the site-wide Open Graph image. */
+  image?: { url: string; width: number; height: number; alt: string };
+  /** Set for blog posts and case studies so Open Graph marks them as articles. */
+  article?: { publishedTime: string; modifiedTime?: string; tags?: string[] };
+  /** Keep the page out of search results (used for drafts on preview builds). */
+  noindex?: boolean;
 };
 
 /**
  * Per-page metadata with a self-referencing canonical, matching Open Graph
  * and Twitter tags, and the shared share image.
  */
-export function pageMetadata({ title, description, path }: PageSeo): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image = ogImage,
+  article,
+  noindex,
+}: PageSeo): Metadata {
   const fullTitle = `${title} | ${siteName}`;
   return {
     title,
     description,
     alternates: { canonical: path },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: fullTitle,
       description,
       url: path,
       siteName,
       locale: "en_AU",
-      type: "website",
-      images: [ogImage],
+      images: [image],
+      ...(article
+        ? {
+            type: "article",
+            publishedTime: article.publishedTime,
+            modifiedTime: article.modifiedTime ?? article.publishedTime,
+            tags: article.tags,
+          }
+        : { type: "website" }),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [ogImage.url],
+      images: [image.url],
     },
   };
 }
+
+/**
+ * Cloudflare Pages sets CF_PAGES_BRANCH at build time. Drafts are built on
+ * every branch preview (and locally) but never on the live site (main).
+ */
+export const showDrafts = process.env.CF_PAGES_BRANCH !== "main";
 
 export const organizationId = `${siteUrl}/#organization`;
 
