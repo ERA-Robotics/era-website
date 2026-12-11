@@ -138,7 +138,7 @@ export const industryPages: IndustryPage[] = [
     slug: "retail-shopping-centres",
     name: "Retail & Shopping Centres",
     short: "Retail & shopping centres",
-    image: "/scenes/bg1-supermarket.webp",
+    image: "/scenes/cc1-supermarket.webp",
     seoTitle: "Supermarket & Shopping Centre Cleaning Robots",
     seoDescription:
       "Autonomous floor scrubbers for supermarkets, shopping centres and car parks, plus promotional robots for stores. CC1 Pro, BG1 and KettyBot Pro across Australia and NZ.",
@@ -218,7 +218,7 @@ export const industryPages: IndustryPage[] = [
     slug: "warehousing-logistics",
     name: "Warehousing & Logistics",
     short: "Warehousing & logistics",
-    image: "/scenes/bg1-warehouse.webp",
+    image: "/scenes/mp2000-warehouse.webp",
     seoTitle: "Warehouse Robots: Pallet AMRs and Floor Scrubbers",
     seoDescription:
       "Autonomous pallet robots, AMRs and robot floor scrubbers for warehouses and distribution centres in Australia and NZ. MP2000, T600, MT1 Max and BG1 from ERA.",
@@ -257,7 +257,7 @@ export const industryPages: IndustryPage[] = [
     slug: "commercial-public-buildings",
     name: "Commercial & Public Buildings",
     short: "Commercial & public buildings",
-    image: "/industries/corporate-public-sector.webp",
+    image: "/scenes/flashbot-lobby.webp",
     seoTitle: "Robots for Offices, Campuses and Public Buildings",
     seoDescription:
       "Cleaning, delivery, mowing and patrol robots for offices, universities, museums, councils and public facilities in Australia and NZ, deployed by ERA Robotics.",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import { productLines } from "@/components/content";
@@ -83,11 +84,14 @@ export default function Home() {
 
           <div className="rows">
             {productLines.map((line, index) => (
-              <Link href={`/products#${line.id}`} className="row row-text" key={line.id}>
+              <Link href={`/products#${line.id}`} className="row" key={line.id}>
                 <div className="row-copy">
                   <span className="label">{line.label}</span>
                   <p>{line.body}</p>
                   <span className="index">/0.{index + 1} · {line.models}</span>
+                </div>
+                <div className="row-visual">
+                  <Image className="scene-thumb" src={line.image} alt={line.imageAlt} width={640} height={400} sizes="(max-width: 1080px) 0px, 30vw" />
                 </div>
                 <h3 className="row-title">{line.title}</h3>
               </Link>

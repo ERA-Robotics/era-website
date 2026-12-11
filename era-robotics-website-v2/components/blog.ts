@@ -257,8 +257,8 @@ export const posts: Post[] = [
       "How restaurants, hotels and hospitals choose between PUDU's BellaBot Pro, KettyBot Pro and FlashBot delivery robots, and what to plan before deployment.",
     category: "Product guide",
     published: "2026-12-11",
-    image: "/industries/hospitality.webp",
-    imageAlt: "Hotel lobby and dining area",
+    image: "/scenes/flashbot-lobby.webp",
+    imageAlt: "PUDU FlashBot delivery robots in a building lift lobby",
     tags: ["delivery robots", "hospitality", "PUDU"],
     body: [
       {
