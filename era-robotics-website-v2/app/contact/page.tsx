@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, pageMetadata } from "@/components/seo";
+import { breadcrumbJsonLd, pageMetadata, phone, serviceCities } from "@/components/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us: Robotics Enquiries in Australia & NZ",
   description:
-    "Talk to ERA Robotics about commercial robotics deployments, edge AI projects and channel partnerships across Australia and New Zealand. Email hello@erarobotics.ai.",
+    "Talk to ERA Robotics about commercial robotics in Sydney, Melbourne, Brisbane, Adelaide, Perth and Auckland. Call 1300 372 268 or email hello@erarobotics.ai.",
   path: "/contact",
 });
 
@@ -35,7 +35,12 @@ export default function ContactPage() {
                 <a href="mailto:hello@erarobotics.ai">hello@erarobotics.ai</a>
               </p>
               <p>
-                <span>Region</span>Australia &amp; New Zealand
+                <span>Phone</span>
+                <a href={`tel:${phone.e164}`}>{phone.display}</a>
+              </p>
+              <p>
+                <span>Service areas</span>
+                {serviceCities.map((city) => city.name).join(", ")}
               </p>
               <p>
                 <span>Company</span>ERA Robotics Pty Ltd
