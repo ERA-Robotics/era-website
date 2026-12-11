@@ -1,8 +1,19 @@
+import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/components/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us: Robotics Enquiries in Australia & NZ",
+  description:
+    "Talk to ERA Robotics about commercial robotics deployments, edge AI projects and channel partnerships across Australia and New Zealand. Email hello@erarobotics.ai.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])} />
       <PageHero
         label="Contact"
         muted="Let’s build"
