@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/SectionHead";
 
 const cases = [
   {
@@ -28,24 +29,38 @@ export default function CasesPage() {
   return (
     <main>
       <PageHero
-        kicker="CASE STUDIES"
+        label="Case studies"
         title="Proof in the field."
-        description="ERA focuses on commercially useful deployments—combining technology, site operations, integration and support."
+        description="ERA focuses on commercially useful deployments, combining technology, site operations, integration and support."
       />
-      <section className="section">
-        <div className="shell case-stack">
-          {cases.map((item) => (
-            <article key={item.title}>
-              <p className="card-tag">{item.sector}</p>
-              <h2>{item.title}</h2>
-              <div className="case-columns">
-                <div><h3>Challenge</h3><p>{item.challenge}</p></div>
-                <div><h3>Solution</h3><p>{item.solution}</p></div>
-                <div><h3>Outcome</h3><p>{item.outcome}</p></div>
+
+      <section className="section bg-mist bordered-top">
+        <div className="shell">
+          <SectionHead title="Selected programmes" />
+          {cases.map((item, index) => (
+            <article className="entry" key={item.title}>
+              <div className="entry-head">
+                <span className="index">/0.{index + 1}</span>
+                <span className="label">{item.sector}</span>
+                <h2>{item.title}</h2>
+              </div>
+              <div className="entry-body">
+                <div className="case-detail" style={{ borderTop: 0, paddingTop: 0 }}>
+                  <h4>Challenge</h4>
+                  <p>{item.challenge}</p>
+                </div>
+                <div className="case-detail">
+                  <h4>Solution</h4>
+                  <p>{item.solution}</p>
+                </div>
+                <div className="case-detail">
+                  <h4>Outcome</h4>
+                  <p>{item.outcome}</p>
+                </div>
               </div>
             </article>
           ))}
-          <p className="legal-note">
+          <p className="footnote">
             Customer names, photography and verified metrics should be added only after written publication approval.
           </p>
         </div>
