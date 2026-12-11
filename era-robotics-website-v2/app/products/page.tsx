@@ -3,12 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/SectionHead";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata, siteUrl } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "Commercial Robotics Products | ERA Robotics Australia",
+export const metadata: Metadata = pageMetadata({
+  title: "Commercial Cleaning, Delivery & Industrial Robots",
   description:
-    "Explore ERA Robotics commercial cleaning robots, service and delivery robots, industrial and pallet robots, robotic mowers and quadruped robots.",
-};
+    "PUDU commercial cleaning, service and delivery, industrial and pallet robots, robotic mowers and quadruped robots, supplied and supported across Australia and NZ.",
+  path: "/products",
+});
 
 type Product = {
   id: string;
@@ -55,7 +58,7 @@ const cleaningProducts: Product[] = [
     title: "Four cleaning modes. One intelligent platform.",
     description:
       "An autonomous commercial cleaning robot combining scrubbing, sweeping, vacuuming and dust mopping for hard floors and carpets.",
-    image: "/products/cc1.png",
+    image: "/products/cc1.webp",
     imageAlt: "PUDU CC1 autonomous commercial cleaning robot",
     features: [
       "Scrubbing, sweeping, vacuuming and dust mopping",
@@ -78,7 +81,7 @@ const cleaningProducts: Product[] = [
     title: "Cleaning intelligence that responds in real time.",
     description:
       "An advanced autonomous cleaning robot combining AI perception, adaptive cleaning strategies and real-time performance monitoring.",
-    image: "/products/cc1-pro.png",
+    image: "/products/cc1-pro.webp",
     imageAlt: "PUDU CC1 Pro AI-powered commercial cleaning robot",
     features: [
       "AI spot scrubbing",
@@ -101,7 +104,7 @@ const cleaningProducts: Product[] = [
     title: "Professional deep cleaning with intelligent control.",
     description:
       "A compact professional scrubber dryer engineered for difficult stains, edges, vertical surfaces and low-profile areas.",
-    image: "/products/sh1.png",
+    image: "/products/sh1.webp",
     imageAlt: "PUDU SH1 smart upright commercial scrubber dryer",
     features: [
       "High brush pressure",
@@ -128,7 +131,7 @@ const mtSeries: Product[] = [
     title: "Large-scale autonomous sweeping for demanding venues.",
     description:
       "A professional robotic sweeper designed for large and complex environments, combining AI trash recognition with high-capacity debris collection.",
-    image: "/products/mt1.png",
+    image: "/products/mt1.webp",
     imageAlt: "PUDU MT1 AI-powered robotic sweeper",
     features: [
       "AI trash recognition",
@@ -151,7 +154,7 @@ const mtSeries: Product[] = [
     title: "Powerful autonomous vacuuming across mixed floor types.",
     description:
       "A robotic vacuuming platform for carpets and hard floors, featuring adaptive floor recognition and a wide cleaning path.",
-    image: "/products/mt1-vac.png",
+    image: "/products/mt1-vac.webp",
     imageAlt: "PUDU MT1 Vac autonomous commercial vacuum robot",
     features: [
       "Dual-fan vacuum system",
@@ -174,7 +177,7 @@ const mtSeries: Product[] = [
     title: "Expanded capability for high-demand facilities.",
     description:
       "The most capable platform in the MT1 family, designed for intensive autonomous cleaning across expansive operational environments.",
-    image: "/products/mt1-max.png",
+    image: "/products/mt1-max.webp",
     imageAlt: "PUDU MT1 Max autonomous commercial cleaning robot",
     features: [
       "High-capacity cleaning platform",
@@ -199,7 +202,7 @@ const bg1Product: Product = {
   title: "Heavy-duty scrubbing for the biggest floors.",
   description:
     "An AI-native large scrubbing robot for 2,500 to 10,000+ m² sites. BG1 Pro adds extra scrubbing power for spaces such as car parks.",
-  image: "/products/bg1-series.png",
+  image: "/products/bg1-series.webp",
   imageAlt: "PUDU BG1 Series large-area autonomous scrubbing robot",
   features: [
     "Built for 2,500 to 10,000+ m²",
@@ -224,7 +227,7 @@ const serviceProducts: Product[] = [
     title: "Service delivery designed around the customer experience.",
     description:
       "A premium service robot combining stable delivery, intelligent navigation and digital engagement for customer-facing environments.",
-    image: "/products/bellabot-pro.png",
+    image: "/products/bellabot-pro.webp",
     imageAlt: "PUDU BellaBot Pro premium service and delivery robot",
     features: [
       "Stable multi-tray delivery",
@@ -248,7 +251,7 @@ const serviceProducts: Product[] = [
     title: "Compact delivery with a visible brand presence.",
     description:
       "A customer-facing delivery platform combining autonomous movement, promotional content and interactive service workflows.",
-    image: "/products/kettybot-pro.png",
+    image: "/products/kettybot-pro.webp",
     imageAlt: "PUDU KettyBot Pro service and advertising robot",
     features: [
       "Autonomous delivery",
@@ -272,7 +275,7 @@ const serviceProducts: Product[] = [
     title: "Autonomous delivery across floors, doors and destinations.",
     description:
       "A secure building-delivery robot designed to navigate elevators, access-controlled areas and multi-floor facilities.",
-    image: "/products/flashbot.png",
+    image: "/products/flashbot.webp",
     imageAlt: "PUDU FlashBot secure multi-floor building delivery robot",
     features: [
       "Autonomous elevator integration",
@@ -299,7 +302,7 @@ const industrialProducts: Product[] = [
     title: "Flexible material movement for changing operations.",
     description:
       "A 300 kg industrial delivery platform supporting multiple transport configurations and rapid deployment across factories and warehouses.",
-    image: "/products/t300.png",
+    image: "/products/t300.webp",
     imageAlt: "PUDU T300 industrial autonomous delivery robot",
     features: [
       "Up to 300 kg payload",
@@ -322,7 +325,7 @@ const industrialProducts: Product[] = [
     title: "Autonomous transport built for heavier workloads.",
     description:
       "A heavy-payload industrial robot family designed for rack transport, production logistics and high-capacity material movement.",
-    image: "/products/t600-series.png",
+    image: "/products/t600-series.webp",
     imageAlt: "PUDU T600 Series heavy-payload industrial delivery robot",
     features: [
       "Up to 600 kg payload",
@@ -501,9 +504,34 @@ function ProductLine({
   );
 }
 
+const allProducts: Product[] = [
+  ...cleaningProducts,
+  ...mtSeries,
+  bg1Product,
+  ...serviceProducts,
+  ...industrialProducts,
+  ...outdoorProducts,
+  ...generalProducts,
+];
+
+const productListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "ERA Robotics commercial robot range",
+  itemListElement: allProducts.map((product, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: `PUDU ${product.name}`,
+    url: `${siteUrl}/products#${product.id}`,
+    image: `${siteUrl}${product.image}`,
+  })),
+};
+
 export default function ProductsPage() {
   return (
     <main>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/products" }])} />
+      <JsonLd data={productListJsonLd} />
       <PageHero
         label="ERA Robotics product portfolio"
         muted="Robotics built"
