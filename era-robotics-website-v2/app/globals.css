@@ -547,6 +547,8 @@ a.tile:hover .arrow { transform: translate(3px, -3px); }
   padding-block: clamp(64px, 7vw, 96px);
 }
 .footer-brand p { max-width: 380px; margin-top: 24px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.footer-brand .footer-contact { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 15px; color: var(--ink); }
+.footer-contact a { border-bottom: 1px solid var(--line-strong); }
 .footer-social { display: flex; gap: 10px; margin-top: 28px; }
 .footer-social a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); transition: background 0.2s, color 0.2s; }
 .footer-social a:hover { background: var(--ink); color: #fff; }
