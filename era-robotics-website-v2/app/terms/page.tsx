@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
   description:
     "Terms governing access to and use of the ERA Robotics website.",
-  alternates: {
-    canonical: "/terms",
-  },
-  openGraph: {
-    title: "Terms of Use | ERA Robotics",
-    description:
-      "Terms governing access to and use of the ERA Robotics website.",
-    url: "/terms",
-    type: "website",
-  },
-};
+  path: "/terms",
+});
 
 const lastUpdated = "22 July 2026";
 
