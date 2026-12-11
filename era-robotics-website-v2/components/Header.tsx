@@ -23,8 +23,8 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Pages whose first screen is dark (full-bleed video) start with a light header.
-  const hasDarkHero = pathname === "/";
+  // The home hero is a light photo, so no page starts with a dark first screen.
+  const hasDarkHero: boolean = false;
 
   useEffect(() => {
     setIsMenuOpen(false);
