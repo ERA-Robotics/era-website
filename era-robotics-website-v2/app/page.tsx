@@ -24,12 +24,12 @@ const deployments = [
 export default function Home() {
   return (
     <main>
-      <section className="hero">
+      <section className="hero hero-light">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="hero-video"
-          src="/hero.webp"
-          alt="Two MP2000 autonomous pallet robots in a warehouse"
+          src="/hero-d7.webp"
+          alt="PUDU D7 robot working at a counter"
           fetchPriority="high"
         />
         <div className="hero-shade" aria-hidden="true" />
