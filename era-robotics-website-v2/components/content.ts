@@ -5,8 +5,6 @@ export const productLines = [
     title: "Autonomous cleaning",
     body: "Scrubbing, sweeping, vacuuming and mopping robots for retail, healthcare, education, hospitality and large industrial floors.",
     models: "ET1 · CC1 Series · SH1 · MT1 Series · BG1 Series",
-    image: "/scenes/supermarket-cleaning.webp",
-    imageAlt: "PUDU cleaning robot working along a supermarket aisle",
   },
   {
     id: "service-delivery",
@@ -14,8 +12,6 @@ export const productLines = [
     title: "Service & delivery",
     body: "Food, item and secure multi-floor delivery robots that work alongside staff in hotels, restaurants, hospitals and retail.",
     models: "BellaBot · KettyBot Pro · PuduBot 2 · HolaBot · FlashBot",
-    image: "/scenes/restaurant-delivery.webp",
-    imageAlt: "PUDU BellaBot delivering meals in a restaurant",
   },
   {
     id: "industrial-delivery",
@@ -23,8 +19,6 @@ export const productLines = [
     title: "Industrial transport",
     body: "Autonomous material movement and pallet handling for factories, warehouses and distribution centres, with payloads up to 2 tonnes.",
     models: "T300 · T600 Series · MP2000",
-    image: "/scenes/mp2000-warehouse.webp",
-    imageAlt: "PUDU MP2000 autonomous pallet robot in a warehouse",
   },
   {
     id: "outdoor",
@@ -32,8 +26,6 @@ export const productLines = [
     title: "Robotic mowing",
     body: "Electric robotic mowers that cut, collect and move between zones on their own, for campuses, parks, golf courses and sports fields.",
     models: "GT3 · GT5 · GT7",
-    image: "/scenes/mower-golf.webp",
-    imageAlt: "PUDU GT Series robotic mowers on a golf course",
   },
   {
     id: "general-robotics",
@@ -41,16 +33,14 @@ export const productLines = [
     title: "Quadruped robots",
     body: "All-weather legged robots for inspection, security patrols and logistics where wheels can't go.",
     models: "D5 Series",
-    image: "/scenes/d5-outdoor.webp",
-    imageAlt: "PUDU D5 quadruped robot carrying a parcel across grass",
   },
 ];
 
 export const industries = [
-  { title: "Retail & Supermarkets", image: "/scenes/supermarket-cleaning.webp" },
+  { title: "Retail & Supermarkets", image: "/scenes/bg1-supermarket.webp" },
   { title: "Healthcare & Aged Care", image: "/scenes/hospital-delivery.webp" },
-  { title: "Hotels & Hospitality", image: "/scenes/restaurant-delivery.webp" },
-  { title: "Warehousing & Logistics", image: "/scenes/mp2000-warehouse.webp" },
+  { title: "Hotels & Hospitality", image: "/industries/hospitality.webp" },
+  { title: "Warehousing & Logistics", image: "/scenes/bg1-warehouse.webp" },
   { title: "Manufacturing", image: "/scenes/bg1-factory.webp" },
   { title: "Commercial & Public Buildings", image: "/industries/corporate-public-sector.webp" },
 ];

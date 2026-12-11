@@ -60,7 +60,7 @@ export const industryPages: IndustryPage[] = [
     slug: "hospitality",
     name: "Hotels & Hospitality",
     short: "Hospitality",
-    image: "/scenes/restaurant-delivery.webp",
+    image: "/industries/hospitality.webp",
     seoTitle: "Hotel & Restaurant Robots: Delivery & Cleaning",
     seoDescription:
       "Delivery robots and robot vacuums for hotels, restaurants, clubs and venues in Australia and NZ. BellaBot Pro, FlashBot and MT1 Vac, deployed and supported by ERA.",
@@ -138,7 +138,7 @@ export const industryPages: IndustryPage[] = [
     slug: "retail-shopping-centres",
     name: "Retail & Shopping Centres",
     short: "Retail & shopping centres",
-    image: "/scenes/supermarket-cleaning.webp",
+    image: "/scenes/bg1-supermarket.webp",
     seoTitle: "Supermarket & Shopping Centre Cleaning Robots",
     seoDescription:
       "Autonomous floor scrubbers for supermarkets, shopping centres and car parks, plus promotional robots for stores. CC1 Pro, BG1 and KettyBot Pro across Australia and NZ.",
@@ -218,7 +218,7 @@ export const industryPages: IndustryPage[] = [
     slug: "warehousing-logistics",
     name: "Warehousing & Logistics",
     short: "Warehousing & logistics",
-    image: "/scenes/mp2000-warehouse.webp",
+    image: "/scenes/bg1-warehouse.webp",
     seoTitle: "Warehouse Robots: Pallet AMRs and Floor Scrubbers",
     seoDescription:
       "Autonomous pallet robots, AMRs and robot floor scrubbers for warehouses and distribution centres in Australia and NZ. MP2000, T600, MT1 Max and BG1 from ERA.",

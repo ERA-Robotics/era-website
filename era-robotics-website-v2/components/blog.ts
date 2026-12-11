@@ -29,8 +29,8 @@ export const posts: Post[] = [
       "A step-by-step way to estimate payback on a commercial cleaning robot for your Australian site, using your own labour hours, floor area and cleaning schedule.",
     category: "Buying guide",
     published: "2026-12-11",
-    image: "/scenes/supermarket-cleaning.webp",
-    imageAlt: "PUDU cleaning robot working along a supermarket aisle",
+    image: "/scenes/bg1-supermarket.webp",
+    imageAlt: "PUDU BG1 autonomous scrubber cleaning a supermarket produce aisle",
     tags: ["cleaning robots", "ROI", "facility management"],
     body: [
       {
@@ -257,8 +257,8 @@ export const posts: Post[] = [
       "How restaurants, hotels and hospitals choose between PUDU's BellaBot Pro, KettyBot Pro and FlashBot delivery robots, and what to plan before deployment.",
     category: "Product guide",
     published: "2026-12-11",
-    image: "/scenes/restaurant-delivery.webp",
-    imageAlt: "PUDU BellaBot delivering meals in a restaurant",
+    image: "/industries/hospitality.webp",
+    imageAlt: "Hotel lobby and dining area",
     tags: ["delivery robots", "hospitality", "PUDU"],
     body: [
       {

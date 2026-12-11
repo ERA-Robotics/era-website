@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import SectionHead from "@/components/SectionHead";
 import { productLines } from "@/components/content";
@@ -89,9 +88,6 @@ export default function Home() {
                   <span className="label">{line.label}</span>
                   <p>{line.body}</p>
                   <span className="index">/0.{index + 1} · {line.models}</span>
-                </div>
-                <div className="row-visual">
-                  <Image className="scene-thumb" src={line.image} alt={line.imageAlt} width={640} height={480} sizes="(max-width: 1024px) 0px, 25vw" />
                 </div>
                 <h3 className="row-title">{line.title}</h3>
               </Link>

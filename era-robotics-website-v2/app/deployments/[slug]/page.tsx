@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
@@ -104,11 +103,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       <section className="section bordered-top">
         <div className="shell article-layout">
           <aside className="article-aside">
-            <div className="case-media case-media-scene">
-              <Image src={deployment.scene} alt="" width={720} height={720} sizes="(max-width: 1024px) 92vw, 30vw" priority />
-              <Image className="case-robot" src={deployment.image} alt={`PUDU ${deployment.robot}`} width={360} height={360} />
+            <div className="case-media case-panel">
+              <span className="index">/{deployment.number}</span>
+              <span className="case-panel-sector">{deployment.category}</span>
+              <div className="robot-tag">
+                Robot
+                <strong>PUDU {deployment.robot}</strong>
+              </div>
             </div>
-            <p className="scene-note">Representative environment, not the client&apos;s site.</p>
             <dl className="fact-list">
               <div>
                 <dt>Robot</dt>
@@ -194,8 +196,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             <div className="image-grid">
               {others.map((d) => (
                 <Link className="image-card" href={`/deployments/${d.slug}`} key={d.slug}>
-                  <div className="image-card-media">
-                    <Image src={d.scene} alt={`${d.industry} environment`} width={800} height={600} />
+                  <div className="image-card-media case-panel case-panel-card">
+                    <span className="case-panel-sector">{d.category}</span>
+                    <strong>{d.robot}</strong>
                   </div>
                   <div className="image-card-copy">
                     <span className="index">/{d.number}</span>

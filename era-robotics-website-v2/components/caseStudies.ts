@@ -30,13 +30,7 @@ export type Deployment = {
   robot: string;
   /** Anchor on /products for the robot. */
   productId: string;
-  /** Robot product cut-out, used for the robot fact and link. */
   image: string;
-  /**
-   * Generic environment photo for cards. Never a photo of the client's site:
-   * deployments stay anonymous, so this only shows the type of space.
-   */
-  scene: string;
   description: string;
   challenge: string;
   solution: string;
@@ -64,7 +58,6 @@ export const deployments: Deployment[] = [
     robot: "CC1",
     productId: "cc1",
     image: "/products/cc1.webp",
-    scene: "/industries/hospitality.webp",
     description:
       "A city hotel in Perth uses a PUDU CC1 to keep its lobby, restaurant and corridor floors clean, cutting the public-area floor routine from two staff to one.",
     challenge:
@@ -96,7 +89,6 @@ export const deployments: Deployment[] = [
     robot: "MT1",
     productId: "mt1",
     image: "/products/mt1.webp",
-    scene: "/industries/warehousing-logistics.webp",
     description:
       "A transport and logistics company in Adelaide's north-west uses a PUDU MT1 robotic sweeper to keep its warehouse floor clear of dust and debris between shifts.",
     challenge:
@@ -125,7 +117,6 @@ export const deployments: Deployment[] = [
     robot: "CC1",
     productId: "cc1",
     image: "/products/cc1.webp",
-    scene: "/industries/hospitality.webp",
     description:
       "An international-brand hotel in Adelaide trialled a PUDU CC1 for about a month before buying it, and its general manager now champions the robot across the group.",
     challenge:
@@ -154,7 +145,6 @@ export const deployments: Deployment[] = [
     robot: "SH1, MT1 Vac & ET1",
     productId: "sh1",
     image: "/products/sh1.webp",
-    scene: "/industries/corporate-public-sector.webp",
     description:
       "A Sydney university deployed eight PUDU cleaning machines in November 2026: six SH1 scrubber dryers, an MT1 Vac and an ET1, matched to different spaces across campus.",
     challenge:
@@ -186,7 +176,6 @@ export const deployments: Deployment[] = [
     robot: "Mixed fleet",
     productId: "bellabot-pro",
     image: "/products/bellabot-pro.webp",
-    scene: "/industries/corporate-public-sector.webp",
     description:
       "A national facility services provider rolled out nine PUDU service and cleaning robots across seven sites in five states and territories, including remote mining camps.",
     challenge:
@@ -219,7 +208,6 @@ export const deployments: Deployment[] = [
     robot: "BG1 Pro",
     productId: "bg1-series",
     image: "/products/bg1-series.webp",
-    scene: "/industries/manufacturing.webp",
     description:
       "A food manufacturer in regional Victoria added a PUDU BG1 Pro, its third PUDU robot in Australia, to clear processing residue from walkways as part of a safety program.",
     challenge:
@@ -248,7 +236,6 @@ export const deployments: Deployment[] = [
     robot: "CC1",
     productId: "cc1",
     image: "/products/cc1.webp",
-    scene: "/industries/manufacturing.webp",
     description:
       "A commercial cleaning robot was deployed within a pharmaceutical manufacturing facility to support scheduled floor cleaning across operational areas, internal corridors and shared spaces.",
     challenge:
@@ -270,7 +257,6 @@ export const deployments: Deployment[] = [
     robot: "MT1",
     productId: "mt1",
     image: "/products/mt1.webp",
-    scene: "/industries/manufacturing.webp",
     description:
       "MT1 was introduced into a major food manufacturing environment to support the cleaning of large internal floor areas surrounding production and logistics operations.",
     challenge:
@@ -292,7 +278,6 @@ export const deployments: Deployment[] = [
     robot: "CC1",
     productId: "cc1",
     image: "/products/cc1.webp",
-    scene: "/industries/corporate-public-sector.webp",
     description:
       "CC1 supports routine cleaning within a major public museum, operating across open visitor areas where pedestrian movement and daily conditions continually change.",
     challenge:
@@ -314,7 +299,6 @@ export const deployments: Deployment[] = [
     robot: "CC1 Pro",
     productId: "cc1-pro",
     image: "/products/cc1-pro.webp",
-    scene: "/industries/corporate-public-sector.webp",
     description:
       "CC1 Pro supports cleaning operations at a major Australian university, where classrooms, corridors and common spaces experience changing traffic levels throughout the day.",
     challenge:
@@ -336,7 +320,6 @@ export const deployments: Deployment[] = [
     robot: "MT1 Vac",
     productId: "mt1-vac",
     image: "/products/mt1-vac.webp",
-    scene: "/industries/hospitality.webp",
     description:
       "MT1 Vac was deployed within a premium Melbourne hotel to support routine vacuuming across large carpeted areas and public-facing hospitality spaces.",
     challenge:
@@ -358,7 +341,6 @@ export const deployments: Deployment[] = [
     robot: "BellaBot Pro",
     productId: "bellabot-pro",
     image: "/products/bellabot-pro.webp",
-    scene: "/industries/retail-shopping-centres.webp",
     description:
       "BellaBot Pro was used within a regional supermarket to support promotional activities, attract customer attention and create a more interactive in-store experience.",
     challenge:
@@ -380,7 +362,6 @@ export const deployments: Deployment[] = [
     robot: "SH1",
     productId: "sh1",
     image: "/products/sh1.webp",
-    scene: "/industries/corporate-public-sector.webp",
     description:
       "SH1 is used by facility management providers and professional cleaning companies across Australia to improve daily floor-cleaning productivity across a wide range of commercial environments.",
     challenge:
