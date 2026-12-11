@@ -335,7 +335,6 @@ function ProductShowcase({
         </div>
         <span className="label">{product.eyebrow}</span>
         <h4>{product.title}</h4>
-        <p className="body">{product.description}</p>
         <div className="entry-lists">
           <div>
             <h3>Key capabilities</h3>
@@ -401,40 +400,6 @@ function ProductLine({
   );
 }
 
-const deliveryModel = [
-  {
-    title: "Site assessment",
-    body: "Evaluate workflows, floor conditions, traffic patterns and operational requirements before deployment.",
-  },
-  {
-    title: "Deployment",
-    body: "Configure maps, tasks, integrations and operating procedures around the real facility.",
-  },
-  {
-    title: "Training and adoption",
-    body: "Support site teams with practical training, workflow design and change management.",
-  },
-  {
-    title: "Service and optimisation",
-    body: "Maintain performance through technical support, servicing and ongoing operational review.",
-  },
-];
-
-const platformCapabilities = [
-  {
-    title: "Fleet visibility",
-    body: "Review robot status, task progress and deployment activity across multiple locations.",
-  },
-  {
-    title: "Operational intelligence",
-    body: "Transform robotic activity and task history into actionable operational insight.",
-  },
-  {
-    title: "AI-assisted workflows",
-    body: "Build toward smarter task allocation, exception handling and facility-wide optimisation.",
-  },
-];
-
 export default function ProductsPage() {
   return (
     <main>
@@ -453,23 +418,6 @@ export default function ProductsPage() {
           <a href="#intelligence-platform">Platform</a>
         </div>
       </nav>
-
-      <section className="section">
-        <div className="shell">
-          <SectionHead title="Complete portfolio" />
-          <div className="intro-block">
-            <p className="statement">
-              Hardware, deployment and intelligence brought together as one
-              operational system.
-            </p>
-            <p className="lead">
-              ERA Robotics supports organisations from initial site assessment
-              and deployment through to training, service, optimisation and
-              multi-site expansion.
-            </p>
-          </div>
-        </div>
-      </section>
 
       <ProductLine
         id="commercial-cleaning"
@@ -554,15 +502,6 @@ export default function ProductsPage() {
               task intelligence and multi-site performance oversight.
             </p>
           </div>
-          <div className="columns">
-            {platformCapabilities.map((item, index) => (
-              <article className="col" key={item.title}>
-                <span className="label">/0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
           <div className="dashboard-frame">
             <div className="dashboard-frame-bar">
               <span>ERA Intelligence Platform</span>
@@ -580,25 +519,6 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="shell">
-          <SectionHead title="More than the hardware" />
-          <div className="intro-block">
-            <p className="statement">
-              Robotics deployment designed around operational outcomes.
-            </p>
-          </div>
-          <div className="columns cols-4">
-            {deliveryModel.map((item, index) => (
-              <article className="col" key={item.title}>
-                <span className="label">/0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
