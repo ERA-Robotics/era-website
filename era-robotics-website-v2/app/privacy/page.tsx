@@ -22,13 +22,13 @@ const lastUpdated = "22 July 2026";
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
-      <section className="legal-hero">
+      <section className="page-hero">
         <div className="shell">
-          <p className="kicker">PRIVACY POLICY</p>
+          <p className="label reveal">PRIVACY POLICY</p>
 
-          <h1>Respecting your information.</h1>
+          <h1 className="display reveal reveal-2">Respecting your information.</h1>
 
-          <p className="legal-hero-intro">
+          <p className="lead reveal reveal-3">
             ERA Robotics is committed to handling personal information
             responsibly, transparently and securely.
           </p>
