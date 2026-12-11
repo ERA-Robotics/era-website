@@ -7,7 +7,7 @@ import SectionHead from "@/components/SectionHead";
 export const metadata: Metadata = {
   title: "Commercial Robotics Products | ERA Robotics Australia",
   description:
-    "Explore ERA Robotics commercial cleaning robots, service and delivery robots, industrial and pallet robots, robotic mowers, quadruped robots and the ERA Intelligence Platform.",
+    "Explore ERA Robotics commercial cleaning robots, service and delivery robots, industrial and pallet robots, robotic mowers and quadruped robots.",
 };
 
 type Product = {
@@ -508,7 +508,7 @@ export default function ProductsPage() {
         label="ERA Robotics product portfolio"
         muted="Robotics built"
         title="for real operations."
-        description="From autonomous commercial cleaning to secure building delivery, industrial logistics and AI-powered fleet intelligence."
+        description="From autonomous commercial cleaning to secure building delivery, industrial logistics, mowing and quadruped robots."
       />
 
       <nav className="subnav" aria-label="Product categories">
@@ -518,7 +518,6 @@ export default function ProductsPage() {
           <a href="#industrial-delivery">Industrial</a>
           <a href="#outdoor">Outdoor</a>
           <a href="#general-robotics">Quadruped</a>
-          <a href="#intelligence-platform">Platform</a>
         </div>
       </nav>
 
@@ -614,36 +613,6 @@ export default function ProductsPage() {
           <ProductShowcase key={product.id} product={product} index={index} reverse />
         ))}
       </ProductLine>
-
-      <section id="intelligence-platform" className="section bg-night" style={{ scrollMarginTop: 140 }}>
-        <div className="shell">
-          <SectionHead title="06 · ERA Intelligence Platform" />
-          <div className="intro-block">
-            <h2 className="display">
-              <span className="muted" style={{ color: "rgba(255,255,255,0.45)" }}>Monitor. Analyse.</span>
-              Optimise.
-            </h2>
-            <p className="lead">
-              A unified operational layer designed to provide fleet visibility,
-              task intelligence and multi-site performance oversight.
-            </p>
-          </div>
-          <div className="dashboard-frame">
-            <div className="dashboard-frame-bar">
-              <span>ERA Intelligence Platform</span>
-              <span>Platform online</span>
-            </div>
-            <Image
-              src="/era-intelligence-dashboard.png"
-              alt="Conceptual ERA Intelligence Platform multi-site fleet operations dashboard"
-              width={1664}
-              height={928}
-              sizes="(max-width: 1200px) 94vw, 1440px"
-            />
-          </div>
-          <p className="caption">Conceptual product visual · Interface subject to development</p>
-        </div>
-      </section>
 
     </main>
   );
