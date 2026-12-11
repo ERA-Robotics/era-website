@@ -288,7 +288,7 @@ export const deployments: Deployment[] = [
     robot: "CC1",
     productId: "cc1",
     image: "/products/cc1.webp",
-    scene: "/deployments/cc1-storefront.webp",
+    scene: "/deployments/cc1-pair-store.webp",
     description:
       "CC1 supports routine cleaning within a major public museum, operating across open visitor areas where pedestrian movement and daily conditions continually change.",
     challenge:
