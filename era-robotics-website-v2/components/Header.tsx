@@ -132,6 +132,22 @@ export default function Header() {
             >
               LinkedIn
             </a>
+            <a
+              href="https://www.youtube.com/@erarobotics"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isMenuOpen ? 0 : -1}
+            >
+              YouTube
+            </a>
+            <a
+              href="https://www.facebook.com/erarobotics"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isMenuOpen ? 0 : -1}
+            >
+              Facebook
+            </a>
             <span>Australia &amp; New Zealand</span>
           </div>
         </div>
