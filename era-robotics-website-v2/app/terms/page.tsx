@@ -22,11 +22,11 @@ const lastUpdated = "22 July 2026";
 export default function TermsPage() {
   return (
     <main className="legal-page">
-      <section className="legal-hero">
+      <section className="page-hero">
         <div className="shell">
-          <p className="kicker">TERMS OF USE</p>
-          <h1>Clear terms for using our website.</h1>
-          <p className="legal-hero-intro">
+          <p className="label reveal">TERMS OF USE</p>
+          <h1 className="display reveal reveal-2">Clear terms for using our website.</h1>
+          <p className="lead reveal reveal-3">
             These terms govern your access to and use of the ERA Robotics
             website and its published content.
           </p>

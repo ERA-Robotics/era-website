@@ -1,16 +1,22 @@
 type Props = {
-  kicker: string;
+  label: string;
   title: string;
-  description: string;
+  muted?: string;
+  description?: string;
+  children?: React.ReactNode;
 };
 
-export default function PageHero({ kicker, title, description }: Props) {
+export default function PageHero({ label, title, muted, description, children }: Props) {
   return (
     <section className="page-hero">
       <div className="shell">
-        <p className="kicker">{kicker}</p>
-        <h1>{title}</h1>
-        <p className="page-description">{description}</p>
+        <p className="label reveal">{label}</p>
+        <h1 className="display reveal reveal-2">
+          {muted && <span className="muted">{muted}</span>}
+          {title}
+        </h1>
+        {description && <p className="lead reveal reveal-3">{description}</p>}
+        {children}
       </div>
     </section>
   );

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/SectionHead";
 
 export const metadata: Metadata = {
   title: "Commercial Robotics Products | ERA Robotics Australia",
   description:
-    "Explore ERA Robotics commercial cleaning robots, service and delivery robots, industrial delivery robots, and the ERA Intelligence Platform.",
+    "Explore ERA Robotics commercial cleaning robots, service and delivery robots, industrial and pallet robots, robotic mowers and quadruped robots.",
 };
 
 type Product = {
@@ -23,6 +25,29 @@ type Product = {
 };
 
 const cleaningProducts: Product[] = [
+  {
+    id: "et1",
+    name: "ET1",
+    eyebrow: "Compact AI scrubber-dryer",
+    title: "Big-robot cleaning in a compact footprint.",
+    description:
+      "A compact 4-in-1 cleaning robot for smaller sites, with hot-water scrubbing and a fully automated self-cleaning station.",
+    image: "/products/et1.webp",
+    imageAlt: "PUDU ET1 compact autonomous scrubber-dryer robot",
+    features: [
+      "Scrubbing, sweeping, vacuuming and dust mopping",
+      "Fits through 50 cm aisles and under 60 cm tables",
+      "85°C hot-water scrubbing, dry in one pass",
+      "8-in-1 self-cleaning station (optional)",
+    ],
+    applications: [
+      "Convenience and grocery stores",
+      "Restaurants and cafés",
+      "Hotel corridors and lobbies",
+      "Offices and residential buildings",
+    ],
+    tone: "blue",
+  },
   {
     id: "cc1",
     name: "CC1",
@@ -170,23 +195,23 @@ const mtSeries: Product[] = [
 const bg1Product: Product = {
   id: "bg1-series",
   name: "BG1 Series",
-  eyebrow: "Outdoor grounds maintenance",
-  title: "Autonomous maintenance beyond the building.",
+  eyebrow: "Large-area autonomous scrubbing",
+  title: "Heavy-duty scrubbing for the biggest floors.",
   description:
-    "A robotic grounds-maintenance platform designed to extend autonomous facility operations into outdoor environments.",
+    "An AI-native large scrubbing robot for 2,500 to 10,000+ m² sites. BG1 Pro adds extra scrubbing power for spaces such as car parks.",
   image: "/products/bg1-series.png",
-  imageAlt: "PUDU BG1 Series autonomous outdoor grounds maintenance robot",
+  imageAlt: "PUDU BG1 Series large-area autonomous scrubbing robot",
   features: [
-    "Autonomous outdoor operation",
-    "Intelligent route planning",
-    "Large-area coverage",
+    "Built for 2,500 to 10,000+ m²",
+    "Stubborn stain scrubbing",
+    "BG1 Pro for car parks and heavy soiling",
     "Fleet-ready deployment",
   ],
   applications: [
-    "Commercial campuses",
-    "Public facilities",
-    "Education campuses",
-    "Hospitality grounds",
+    "Car parks",
+    "Warehouses and factories",
+    "Shopping centres",
+    "Transport hubs",
   ],
   tone: "green",
 };
@@ -313,84 +338,84 @@ const industrialProducts: Product[] = [
     ],
     tone: "cyan",
   },
+  {
+    id: "mp2000",
+    name: "MP2000",
+    eyebrow: "Autonomous pallet handling",
+    title: "Two-tonne pallet moves, without the forklift driver.",
+    description:
+      "An AI-native floor-to-floor pallet robot that maps a site in minutes and needs no reflectors, floor markers or site retrofit.",
+    image: "/products/mp2000.webp",
+    imageAlt: "Two PUDU MP2000 autonomous pallet handling robots in a warehouse",
+    imageClassName: "product-photo",
+    features: [
+      "Up to 2,000 kg payload",
+      "Fork entry in about 20 seconds",
+      "Works in 2.0 m right-angle stacking aisles",
+      "Up to 12 hours of operation",
+    ],
+    applications: [
+      "Warehousing and e-commerce",
+      "Manufacturing",
+      "Loading docks",
+      "Express logistics",
+    ],
+    tone: "amber",
+  },
 ];
 
-function ProductVisual({ product }: { product: Product }) {
-  return (
-    <div
-      className={`product-showcase-visual product-showcase-visual-${product.tone ?? "blue"}`}
-    >
-      <div className="product-showcase-orbit" aria-hidden="true" />
-      <div className="product-showcase-floor" aria-hidden="true" />
+const outdoorProducts: Product[] = [
+  {
+    id: "gt-series",
+    name: "GT Series",
+    eyebrow: "Autonomous commercial mowing",
+    title: "Robotic mowers for campuses, parks and sports turf.",
+    description:
+      "Three electric robotic mowers, from the compact GT3 to the GT7 precision reel mower for golf courses and sports fields.",
+    image: "/products/gt-series.webp",
+    imageAlt: "PUDU GT Series autonomous robotic mower on a lawn",
+    imageClassName: "product-photo",
+    features: [
+      "GT3, GT5 and GT7 models",
+      "±2.5 cm RTK, LiDAR and vision positioning",
+      "Mows, collects clippings and auto-dumps",
+      "IP66 all-metal chassis, remote fleet management",
+    ],
+    applications: [
+      "Corporate and education campuses",
+      "Parks and resorts",
+      "Golf courses",
+      "Sports fields",
+    ],
+    tone: "green",
+  },
+];
 
-      <Image
-        src={product.image}
-        alt={product.imageAlt}
-        width={1200}
-        height={1200}
-        sizes="(max-width: 760px) 92vw, (max-width: 1200px) 48vw, 620px"
-        className={`product-showcase-image ${product.imageClassName ?? ""}`}
-      />
-    </div>
-  );
-}
-
-function ProductContent({
-  product,
-  index,
-}: {
-  product: Product;
-  index: number;
-}) {
-  return (
-    <div className="product-showcase-content">
-      <div className="product-showcase-heading">
-        <span className="product-showcase-number">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        <div>
-          <span className="product-showcase-eyebrow">{product.eyebrow}</span>
-          <h3>{product.name}</h3>
-        </div>
-      </div>
-
-      <h4>{product.title}</h4>
-
-      <p className="product-showcase-description">{product.description}</p>
-
-      <div className="product-showcase-details">
-        <div>
-          <span className="product-detail-label">Key capabilities</span>
-
-          <ul className="product-capability-list">
-            {product.features.map((feature) => (
-              <li key={feature}>
-                <span aria-hidden="true" />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <span className="product-detail-label">Applications</span>
-
-          <div className="product-application-list">
-            {product.applications.map((application) => (
-              <span key={application}>{application}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <Link href="/contact" className="product-showcase-link">
-        Discuss this product
-        <span aria-hidden="true">↗</span>
-      </Link>
-    </div>
-  );
-}
+const generalProducts: Product[] = [
+  {
+    id: "d5",
+    name: "D5 Series",
+    eyebrow: "Industrial quadruped robot",
+    title: "A four-legged robot for places wheels can't go.",
+    description:
+      "An industry-grade autonomous quadruped for inspection, security and logistics, with voice and gesture control.",
+    image: "/products/d5.webp",
+    imageAlt: "PUDU D5 industrial autonomous quadruped robot",
+    features: [
+      "360° perception with dual 3D LiDAR",
+      "Climbs 25 cm steps and 30° slopes",
+      "IP67, operates from -20°C to 55°C",
+      "Add-ons for inspection and delivery",
+    ],
+    applications: [
+      "Security patrols",
+      "Site inspection",
+      "Logistics",
+      "Research",
+    ],
+    tone: "violet",
+  },
+];
 
 function ProductShowcase({
   product,
@@ -402,459 +427,193 @@ function ProductShowcase({
   reverse?: boolean;
 }) {
   return (
-    <article
-      id={product.id}
-      className={`product-showcase ${reverse ? "product-showcase-reverse" : ""}`}
-    >
-      <ProductContent product={product} index={index} />
-      <ProductVisual product={product} />
+    <article id={product.id} className={`product${reverse ? " reverse" : ""}`}>
+      <div>
+        <div className="product-head">
+          <span className="index">/0.{index + 1}</span>
+          <h3>{product.name}</h3>
+        </div>
+        <span className="label">{product.eyebrow}</span>
+        <h4>{product.title}</h4>
+        <div className="entry-lists">
+          <div>
+            <h3>Key capabilities</h3>
+            <ul>
+              {product.features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Applications</h3>
+            <ul>
+              {product.applications.map((application) => (
+                <li key={application}>{application}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <Link href="/contact" className="arrow-link">
+          Discuss this product <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+      <div className="product-media">
+        <Image
+          src={product.image}
+          alt={product.imageAlt}
+          className={product.imageClassName}
+          width={1200}
+          height={1200}
+          sizes="(max-width: 760px) 92vw, 48vw"
+        />
+      </div>
     </article>
   );
 }
 
-function ProductLineHeader({
-  number,
-  eyebrow,
+function ProductLine({
+  id,
   title,
-  description,
+  statement,
+  muted,
+  mist = false,
+  children,
 }: {
-  number: string;
-  eyebrow: string;
+  id: string;
   title: string;
-  description: string;
+  statement: string;
+  muted: string;
+  mist?: boolean;
+  children: React.ReactNode;
 }) {
   return (
-    <header className="product-line-header">
-      <div className="product-line-index">{number}</div>
-
-      <div className="product-line-copy">
-        <span>{eyebrow}</span>
-        <h2>{title}</h2>
+    <section id={id} className={`section${mist ? " bg-mist" : ""} bordered-top`} style={{ scrollMarginTop: 140 }}>
+      <div className="shell">
+        <SectionHead title={title} />
+        <div className="intro-block" style={{ paddingBottom: 64 }}>
+          <p className="statement">
+            {statement} <span className="muted">{muted}</span>
+          </p>
+        </div>
+        {children}
       </div>
-
-      <p>{description}</p>
-    </header>
+    </section>
   );
 }
 
 export default function ProductsPage() {
   return (
-    <main className="products-page">
-      <section className="products-hero">
-        <div className="products-hero-grid" aria-hidden="true" />
+    <main>
+      <PageHero
+        label="ERA Robotics product portfolio"
+        muted="Robotics built"
+        title="for real operations."
+        description="From autonomous commercial cleaning to secure building delivery, industrial logistics, mowing and quadruped robots."
+      />
 
-        <div className="products-shell products-hero-inner">
-          <span className="products-hero-eyebrow">
-            ERA Robotics product portfolio
-          </span>
-
-          <h1>
-            Robotics built for
-            <span> real operations.</span>
-          </h1>
-
-          <p>
-            From autonomous commercial cleaning to secure building delivery,
-            industrial logistics and AI-powered fleet intelligence.
-          </p>
-
-          <div className="products-hero-actions">
-            <Link href="#commercial-cleaning" className="products-primary-button">
-              Explore products
-            </Link>
-
-            <Link href="/contact" className="products-secondary-button">
-              Talk to our team
-            </Link>
-          </div>
-        </div>
-
-        <div className="products-hero-footer">
-          <div className="products-shell">
-            <span>Cleaning</span>
-            <span>Service</span>
-            <span>Industrial</span>
-            <span>Intelligence</span>
-          </div>
-        </div>
-      </section>
-
-      <nav className="products-subnav" aria-label="Product categories">
-        <div className="products-shell products-subnav-inner">
-          <span className="products-subnav-brand">Products</span>
-
-          <div className="products-subnav-links">
-            <a href="#commercial-cleaning">Cleaning</a>
-            <a href="#service-delivery">Service</a>
-            <a href="#industrial-delivery">Industrial</a>
-            <a href="#intelligence-platform">Platform</a>
-          </div>
-
-          <Link href="/contact">Enquire</Link>
+      <nav className="subnav" aria-label="Product categories">
+        <div className="subnav-inner">
+          <a href="#commercial-cleaning">Cleaning</a>
+          <a href="#service-delivery">Service</a>
+          <a href="#industrial-delivery">Industrial</a>
+          <a href="#outdoor">Outdoor</a>
+          <a href="#general-robotics">Quadruped</a>
         </div>
       </nav>
 
-      <section className="products-introduction">
-        <div className="products-shell products-introduction-grid">
-          <span className="products-section-label">Complete portfolio</span>
-
-          <h2>
-            Hardware, deployment and intelligence brought together as one
-            operational system.
-          </h2>
-
-          <p>
-            ERA Robotics supports organisations from initial site assessment
-            and deployment through to training, service, optimisation and
-            multi-site expansion.
-          </p>
-        </div>
-      </section>
-
-      <section
+      <ProductLine
         id="commercial-cleaning"
-        className="product-line-section product-line-section-dark"
+        title="01 · Commercial cleaning robotics"
+        statement="Autonomous cleaning for real-world facilities."
+        muted="From the compact ET1 to large-area scrubbing and sweeping. Also available: CC1 Pro Disc, CC1 self-cleaning station and the SH1 upright scrubber."
+        mist
       >
-        <div className="products-shell">
-          <ProductLineHeader
-            number="01"
-            eyebrow="Commercial cleaning robotics"
-            title="Autonomous cleaning for real-world facilities."
-            description="A portfolio spanning compact professional equipment, autonomous floor care and large-area robotic sweeping."
-          />
+        {cleaningProducts.map((product, index) => (
+          <ProductShowcase key={product.id} product={product} index={index} reverse={index % 2 === 1} />
+        ))}
 
-          <div className="product-showcase-list">
-            {cleaningProducts.map((product, index) => (
-              <ProductShowcase
-                key={product.id}
-                product={product}
-                index={index}
-                reverse={index % 2 === 1}
-              />
-            ))}
-          </div>
-
-          <div className="product-family">
-            <div className="product-family-heading">
-              <span>MT1 Series</span>
-              <h3>One autonomous platform. Three specialised configurations.</h3>
-              <p>
-                Select the cleaning architecture that matches the floor type,
-                debris profile and operating environment.
-              </p>
-            </div>
-
-            <div className="product-family-grid">
-              {mtSeries.map((product) => (
-                <article
-                  id={product.id}
-                  key={product.id}
-                  className={`product-family-card product-family-card-${product.tone}`}
-                >
-                  <div className="product-family-visual">
-                    <div className="product-family-glow" aria-hidden="true" />
-
-                    <Image
-                      src={product.image}
-                      alt={product.imageAlt}
-                      width={900}
-                      height={900}
-                      sizes="(max-width: 760px) 86vw, (max-width: 1100px) 42vw, 360px"
-                      className="product-family-image"
-                    />
-                  </div>
-
-                  <div className="product-family-content">
-                    <span>{product.eyebrow}</span>
-                    <h4>{product.name}</h4>
-                    <p>{product.description}</p>
-
-                    <ul>
-                      {product.features.slice(0, 3).map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-
-                    <Link href="/contact">
-                      Enquire about {product.name}
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="standalone-product">
-            <ProductShowcase product={bg1Product} index={6} reverse />
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="service-delivery"
-        className="product-line-section product-line-section-light"
-      >
-        <div className="products-shell">
-          <ProductLineHeader
-            number="02"
-            eyebrow="Service and delivery robotics"
-            title="Autonomous delivery with a human-facing experience."
-            description="Robotic platforms for hospitality, retail, healthcare and secure multi-floor building operations."
-          />
-
-          <div className="product-showcase-list">
-            {serviceProducts.map((product, index) => (
-              <ProductShowcase
-                key={product.id}
-                product={product}
-                index={index}
-                reverse={index % 2 === 0}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="industrial-delivery"
-        className="product-line-section product-line-section-industrial"
-      >
-        <div className="products-shell">
-          <ProductLineHeader
-            number="03"
-            eyebrow="Industrial delivery robotics"
-            title="Material movement designed around production."
-            description="Autonomous industrial transport solutions for factories, warehouses, distribution centres and production workflows."
-          />
-
-          <div className="product-showcase-list">
-            {industrialProducts.map((product, index) => (
-              <ProductShowcase
-                key={product.id}
-                product={product}
-                index={index}
-                reverse={index % 2 === 1}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="intelligence-platform"
-        className="intelligence-platform-section"
-      >
-        <div className="products-shell">
-          <div className="intelligence-platform-intro">
-            <div>
-              <span className="products-section-label">
-                04 · AI operations platform
-              </span>
-
-              <h2>
-                Monitor.
-                <br />
-                Analyse.
-                <br />
-                Optimise.
-              </h2>
-            </div>
-
-            <div className="intelligence-platform-copy">
-              <h3>ERA Intelligence Platform</h3>
-
-              <p>
-                A unified operational layer designed to provide fleet
-                visibility, task intelligence and multi-site performance
-                oversight.
-              </p>
-
-              <div className="intelligence-capability-list">
-                <article>
-                  <span>01</span>
-                  <div>
-                    <h4>Fleet visibility</h4>
-                    <p>
-                      Review robot status, task progress and deployment activity
-                      across multiple locations.
-                    </p>
-                  </div>
-                </article>
-
-                <article>
-                  <span>02</span>
-                  <div>
-                    <h4>Operational intelligence</h4>
-                    <p>
-                      Transform robotic activity and task history into
-                      actionable operational insight.
-                    </p>
-                  </div>
-                </article>
-
-                <article>
-                  <span>03</span>
-                  <div>
-                    <h4>AI-assisted workflows</h4>
-                    <p>
-                      Build toward smarter task allocation, exception handling
-                      and facility-wide optimisation.
-                    </p>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div className="intelligence-dashboard">
-            <div className="intelligence-dashboard-visual">
-              <div
-                className="intelligence-dashboard-glow"
-                aria-hidden="true"
-              />
-
-              <div className="intelligence-dashboard-frame">
-                <div className="intelligence-dashboard-toolbar">
-                  <div
-                    className="dashboard-window-controls"
-                    aria-hidden="true"
-                  >
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-
-                  <div className="dashboard-toolbar-label">
-                    ERA Intelligence Platform
-                  </div>
-
-                  <div className="dashboard-toolbar-status">
-                    <span />
-                    Platform online
-                  </div>
-                </div>
-
-                <div className="intelligence-dashboard-image-wrap">
-                  <Image
-                    src="/era-intelligence-dashboard.png"
-                    alt="Conceptual ERA Intelligence Platform multi-site fleet operations dashboard"
-                    width={1664}
-                    height={928}
-                    sizes="(max-width: 720px) 94vw, (max-width: 1200px) 90vw, 1400px"
-                    className="intelligence-dashboard-image"
-                  />
-
-                  <div
-                    className="intelligence-dashboard-overlay"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-
-              <div className="dashboard-floating-card dashboard-floating-card-left">
-                <span className="dashboard-floating-label">
-                  Fleet visibility
-                </span>
-                <strong>Multi-site operations</strong>
-                <small>Live status and task activity</small>
-              </div>
-
-              <div className="dashboard-floating-card dashboard-floating-card-right">
-                <span className="dashboard-ai-indicator" aria-hidden="true">
-                  ✦
-                </span>
-
-                <div>
-                  <span className="dashboard-floating-label">ERA AI</span>
-                  <strong>Operational intelligence</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="intelligence-dashboard-caption">
-              <span>ERA Intelligence Platform</span>
-              <span>
-                Conceptual product visual · Interface subject to development
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="products-delivery-model">
-        <div className="products-shell">
-          <div className="products-delivery-heading">
-            <span className="products-section-label">
-              More than the hardware
-            </span>
-
-            <h2>
-              Robotics deployment designed around operational outcomes.
-            </h2>
-          </div>
-
-          <div className="products-delivery-grid">
-            <article>
-              <span>01</span>
-              <h3>Site assessment</h3>
-              <p>
-                Evaluate workflows, floor conditions, traffic patterns and
-                operational requirements before deployment.
-              </p>
-            </article>
-
-            <article>
-              <span>02</span>
-              <h3>Deployment</h3>
-              <p>
-                Configure maps, tasks, integrations and operating procedures
-                around the real facility.
-              </p>
-            </article>
-
-            <article>
-              <span>03</span>
-              <h3>Training and adoption</h3>
-              <p>
-                Support site teams with practical training, workflow design and
-                change management.
-              </p>
-            </article>
-
-            <article>
-              <span>04</span>
-              <h3>Service and optimisation</h3>
-              <p>
-                Maintain performance through technical support, servicing and
-                ongoing operational review.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="products-cta">
-        <div className="products-cta-glow" aria-hidden="true" />
-
-        <div className="products-shell products-cta-inner">
-          <span>Start with your operational challenge</span>
-
-          <h2>
-            Find the right robotics platform for your facility.
-          </h2>
-
-          <p>
-            Tell us about your site, workflow and deployment goals. Our team can
-            help evaluate the right product and implementation approach.
+        <div style={{ paddingTop: 64, borderTop: "1px solid var(--line)" }}>
+          <p className="label">MT1 Series</p>
+          <h3 className="heading-lg" style={{ marginTop: 20, maxWidth: 900 }}>
+            One autonomous platform. Three specialised configurations.
+          </h3>
+          <p className="lead" style={{ marginTop: 20 }}>
+            Select the cleaning architecture that matches the floor type, debris
+            profile and operating environment.
           </p>
-
-          <Link href="/contact" className="products-primary-button">
-            Talk to ERA Robotics
-            <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="tile-grid">
+            {mtSeries.map((product) => (
+              <article id={product.id} key={product.id} className="tile" style={{ scrollMarginTop: 150 }}>
+                <span className="label">{product.eyebrow}</span>
+                <div className="tile-media">
+                  <Image src={product.image} alt={product.imageAlt} width={900} height={900} sizes="(max-width: 760px) 86vw, 30vw" />
+                </div>
+                <h3>{product.name}</h3>
+                <p>{product.description}</p>
+                <ul className="entry-lists single" style={{ marginTop: 20 }}>
+                  {product.features.slice(0, 3).map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+                <Link href="/contact" className="arrow-link" style={{ marginTop: 24 }}>
+                  Enquire about {product.name} <span aria-hidden="true">→</span>
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
-      </section>
+
+        <div style={{ marginTop: 64 }}>
+          <ProductShowcase product={bg1Product} index={4} reverse />
+        </div>
+      </ProductLine>
+
+      <ProductLine
+        id="service-delivery"
+        title="02 · Service and delivery robotics"
+        statement="Autonomous delivery with a human-facing experience."
+        muted="For hospitality, retail, healthcare and multi-floor buildings. Also available: BellaBot, PuduBot 2, HolaBot and FlashBot Max."
+      >
+        {serviceProducts.map((product, index) => (
+          <ProductShowcase key={product.id} product={product} index={index} reverse={index % 2 === 1} />
+        ))}
+      </ProductLine>
+
+      <ProductLine
+        id="industrial-delivery"
+        title="03 · Industrial delivery robotics"
+        statement="Material movement designed around production."
+        muted="Autonomous transport and pallet handling for factories, warehouses and distribution centres."
+        mist
+      >
+        {industrialProducts.map((product, index) => (
+          <ProductShowcase key={product.id} product={product} index={index} reverse={index % 2 === 1} />
+        ))}
+      </ProductLine>
+
+      <ProductLine
+        id="outdoor"
+        title="04 · Outdoor robotics"
+        statement="Grounds care that runs itself."
+        muted="Electric robotic mowers that map the site, cut, collect and move between zones on their own."
+      >
+        {outdoorProducts.map((product, index) => (
+          <ProductShowcase key={product.id} product={product} index={index} />
+        ))}
+      </ProductLine>
+
+      <ProductLine
+        id="general-robotics"
+        title="05 · General-purpose robotics"
+        statement="Legged robots for rough terrain."
+        muted="Quadruped platforms for inspection, security and logistics in all weather."
+        mist
+      >
+        {generalProducts.map((product, index) => (
+          <ProductShowcase key={product.id} product={product} index={index} reverse />
+        ))}
+      </ProductLine>
+
     </main>
   );
 }
