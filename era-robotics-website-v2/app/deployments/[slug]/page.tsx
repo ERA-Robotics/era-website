@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
@@ -103,14 +104,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       <section className="section bordered-top">
         <div className="shell article-layout">
           <aside className="article-aside">
-            <div className="case-media case-panel">
+            <div className="case-media case-photo">
+              <Image src={deployment.scene} alt={`PUDU ${deployment.robot} (illustrative product photo)`} width={1200} height={900} sizes="(max-width: 1024px) 92vw, 30vw" priority />
               <span className="index">/{deployment.number}</span>
-              <span className="case-panel-sector">{deployment.category}</span>
               <div className="robot-tag">
                 Robot
                 <strong>PUDU {deployment.robot}</strong>
               </div>
             </div>
+            <p className="scene-note">Illustrative PUDU product photo, not the client&apos;s site.</p>
             <dl className="fact-list">
               <div>
                 <dt>Robot</dt>
@@ -196,9 +198,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             <div className="image-grid">
               {others.map((d) => (
                 <Link className="image-card" href={`/deployments/${d.slug}`} key={d.slug}>
-                  <div className="image-card-media case-panel case-panel-card">
-                    <span className="case-panel-sector">{d.category}</span>
-                    <strong>{d.robot}</strong>
+                  <div className="image-card-media">
+                    <Image src={d.scene} alt={`PUDU ${d.robot} (illustrative)`} width={800} height={600} sizes="(max-width: 760px) 92vw, 30vw" />
                   </div>
                   <div className="image-card-copy">
                     <span className="index">/{d.number}</span>

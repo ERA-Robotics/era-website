@@ -60,7 +60,7 @@ export const industryPages: IndustryPage[] = [
     slug: "hospitality",
     name: "Hotels & Hospitality",
     short: "Hospitality",
-    image: "/industries/hospitality.webp",
+    image: "/scenes/bellabot-restaurant.webp",
     seoTitle: "Hotel & Restaurant Robots: Delivery & Cleaning",
     seoDescription:
       "Delivery robots and robot vacuums for hotels, restaurants, clubs and venues in Australia and NZ. BellaBot Pro, FlashBot and MT1 Vac, deployed and supported by ERA.",
