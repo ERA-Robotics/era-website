@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import SectionHead from "@/components/SectionHead";
 import PageHero from "@/components/PageHero";
-import CardGrid from "@/components/CardGrid";
 
 export const metadata: Metadata = {
   title: "Robotics Deployment Resources | ERA Robotics",
@@ -52,61 +51,36 @@ export default function ResourcesPage() {
   return (
     <main>
       <PageHero
-        kicker="RESOURCES"
-        title="Practical thinking for real-world robotics."
+        label="Resources"
+        muted="Practical thinking"
+        title="for real-world robotics."
         description="Insights on commercial robotics, site readiness, deployment, operational adoption and the evolution toward Physical AI."
       />
 
-      <section className="section resources-library-section">
+      <section className="section bg-mist bordered-top">
         <div className="shell">
-          <div className="section-heading-row">
-            <div>
-              <p className="kicker">RESOURCE LIBRARY</p>
-
-              <h2>
-                From automation opportunity to operational deployment.
-              </h2>
-            </div>
-
-            <p className="section-copy">
-              ERA focuses on the practical questions that determine whether
-              robotics can operate safely, reliably and productively inside a
-              real commercial or industrial environment.
+          <SectionHead title="Resource library" />
+          <div className="intro-block">
+            <p className="statement">
+              From automation opportunity to operational deployment.{" "}
+              <span className="muted">
+                The practical questions that determine whether robotics can
+                operate safely, reliably and productively.
+              </span>
             </p>
           </div>
 
-          <CardGrid items={items} columns={3} />
-        </div>
-      </section>
-
-      <section className="section section-alt resources-contact-section">
-        <div className="shell">
-          <div className="section-heading-row">
-            <div>
-              <p className="kicker">APPLY THE INSIGHTS</p>
-
-              <h2>
-                Start with your site, workflow and operating objective.
-              </h2>
-            </div>
-
-            <div>
-              <p className="section-copy">
-                ERA can assess your environment, identify suitable automation
-                opportunities and define a practical pathway from evaluation
-                to deployment.
-              </p>
-
-              <div className="button-row">
-                <Link href="/contact" className="pill pill-light">
-                  Discuss Your Operation
-                </Link>
-
-                <Link href="/deployments" className="pill pill-outline">
-                  Explore Deployments
-                </Link>
-              </div>
-            </div>
+          <div className="tile-grid">
+            {items.map((item, index) => (
+              <article className="tile" key={item.title} style={{ minHeight: 320 }}>
+                <div className="tile-top">
+                  <span className="label">{item.tag}</span>
+                  <span className="index">/0.{index + 1}</span>
+                </div>
+                <h3 style={{ marginTop: 72 }}>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
