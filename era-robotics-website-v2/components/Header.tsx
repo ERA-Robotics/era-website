@@ -12,6 +12,7 @@ const links = [
   { label: "Deployments", href: "/deployments" },
   { label: "About", href: "/about" },
   { label: "Resources", href: "/resources" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 function isActivePath(pathname: string, href: string) {
@@ -21,11 +22,30 @@ function isActivePath(pathname: string, href: string) {
 export default function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isContactActive = isActivePath(pathname, "/contact");
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Pages whose first screen is dark (full-bleed video) start with a light header.
+  const hasDarkHero = pathname === "/";
 
   useEffect(() => {
     setIsMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    function onScroll() {
+      const threshold = hasDarkHero ? window.innerHeight - 90 : 24;
+      setIsScrolled(window.scrollY > threshold);
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [hasDarkHero]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -34,9 +54,7 @@ export default function Header() {
     document.body.style.overflow = "hidden";
 
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-      }
+      if (event.key === "Escape") setIsMenuOpen(false);
     }
 
     window.addEventListener("keydown", closeOnEscape);
@@ -47,92 +65,83 @@ export default function Header() {
     };
   }, [isMenuOpen]);
 
+  const headerClass = [
+    "header",
+    isScrolled ? "is-scrolled" : "",
+    hasDarkHero && !isScrolled ? "on-dark" : "",
+    isMenuOpen ? "menu-open" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <header className="header">
-      <div className="shell header-inner">
-        <Logo />
+    <>
+      <header className={headerClass}>
+        <div className="header-bar">
+          <Logo />
 
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {links.map(({ label, href }) => {
-            const isActive = isActivePath(pathname, href);
+          <div className="header-actions">
+            <Link href="/contact" className="btn">
+              Talk to ERA
+            </Link>
 
-            return (
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="site-menu"
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              <span className="menu-toggle-lines" aria-hidden="true">
+                <span />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        id="site-menu"
+        className={`menu-overlay${isMenuOpen ? " is-open" : ""}`}
+        aria-hidden={!isMenuOpen}
+      >
+        <div className="menu-overlay-inner">
+          <nav className="menu-links" aria-label="Primary navigation">
+            {links.map(({ label, href }) => (
               <Link
                 key={href}
                 href={href}
-                className={`nav-link${isActive ? " nav-link-active" : ""}`}
-                aria-current={isActive ? "page" : undefined}
+                tabIndex={isMenuOpen ? 0 : -1}
+                aria-current={isActivePath(pathname, href) ? "page" : undefined}
+                onClick={() => setIsMenuOpen(false)}
               >
                 {label}
               </Link>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        <Link
-          href="/contact"
-          className={`pill pill-light header-button${
-            isContactActive ? " header-button-active" : ""
-          }`}
-          aria-current={isContactActive ? "page" : undefined}
-        >
-          Talk to ERA
-        </Link>
-
-        <button
-          type="button"
-          className={`mobile-menu-button${
-            isMenuOpen ? " mobile-menu-button-open" : ""
-          }`}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <nav
-          id="mobile-navigation"
-          className={`mobile-nav${isMenuOpen ? " mobile-nav-open" : ""}`}
-          aria-label="Mobile navigation"
-          aria-hidden={!isMenuOpen}
-        >
-          <div className="mobile-nav-inner">
-            {links.map(({ label, href }, index) => {
-              const isActive = isActivePath(pathname, href);
-
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  className={`mobile-nav-link${
-                    isActive ? " mobile-nav-link-active" : ""
-                  }`}
-                  tabIndex={isMenuOpen ? 0 : -1}
-                >
-                  <span className="mobile-nav-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <span>{label}</span>
-                </Link>
-              );
-            })}
-
-            <Link
-              href="/contact"
-              className="mobile-nav-contact"
+          <div className="menu-aside">
+            <a href="mailto:hello@erarobotics.ai" tabIndex={isMenuOpen ? 0 : -1}>
+              hello@erarobotics.ai
+            </a>
+            <a
+              href="https://www.linkedin.com/company/erarobotics"
+              target="_blank"
+              rel="noopener noreferrer"
               tabIndex={isMenuOpen ? 0 : -1}
             >
-              Talk to ERA
-              <span aria-hidden="true">↗</span>
-            </Link>
+              LinkedIn
+            </a>
+            <span>Australia &amp; New Zealand</span>
           </div>
-        </nav>
+        </div>
+
+        <div className="menu-footer">
+          <span>Engineering intelligence for the physical world</span>
+          <span>ERA Robotics</span>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
