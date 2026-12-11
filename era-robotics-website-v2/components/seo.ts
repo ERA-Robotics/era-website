@@ -97,7 +97,7 @@ export const organizationJsonLd = {
       logo: `${siteUrl}/web-app-manifest-512x512.png`,
       image: `${siteUrl}/og-image.jpg`,
       description:
-        "ERA Robotics deploys commercial robotic systems across Australia and New Zealand, including autonomous cleaning, service and delivery, industrial transport, robotic mowing and quadruped robots.",
+        "ERA Robotics deploys commercial robotic systems across Australia and New Zealand, including autonomous cleaning, service and delivery, industrial transport and robotic mowing.",
       email,
       telephone: phone.e164,
       contactPoint: {
@@ -125,7 +125,6 @@ export const organizationJsonLd = {
         "Service and delivery robots",
         "Autonomous mobile robots",
         "Robotic lawn mowers",
-        "Quadruped robots",
         "Physical AI",
       ],
       sameAs: [

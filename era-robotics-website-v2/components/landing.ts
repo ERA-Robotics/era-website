@@ -29,7 +29,6 @@ export const robots: Record<string, RobotRef> = {
   "t600-series": { id: "t600-series", name: "T600 Series", image: "/products/t600-series.webp", kind: "600 kg industrial AMR" },
   mp2000: { id: "mp2000", name: "MP2000", image: "/products/mp2000.webp", kind: "Autonomous pallet robot" },
   "gt-series": { id: "gt-series", name: "GT Series", image: "/products/gt-series.webp", kind: "Robotic mower" },
-  d5: { id: "d5", name: "D5 Series", image: "/products/d5.webp", kind: "Quadruped robot" },
 };
 
 export type Faq = { q: string; a: string };
@@ -260,11 +259,11 @@ export const industryPages: IndustryPage[] = [
     image: "/scenes/flashbot-lobby.webp",
     seoTitle: "Robots for Offices, Campuses and Public Buildings",
     seoDescription:
-      "Cleaning, delivery, mowing and patrol robots for offices, universities, museums, councils and public facilities in Australia and NZ, deployed by ERA Robotics.",
+      "Cleaning, delivery and mowing robots for offices, universities, museums, councils and public facilities in Australia and NZ, deployed by ERA Robotics.",
     heroMuted: "Robots for offices, campuses",
     heroTitle: "and public buildings.",
     heroDescription:
-      "Consistent floor care, mail and parcel delivery, grounds mowing and patrols for buildings that are open to many people every day.",
+      "Consistent floor care, mail and parcel delivery and grounds mowing for buildings that are open to many people every day.",
     introTitle: "Presentation standards, every single day.",
     intro: [
       "Offices, universities, museums, libraries and council buildings are judged by how they look and feel to the people who use them. They have long corridors, mixed carpet and hard floors, and foot traffic that changes through the day.",
@@ -274,7 +273,6 @@ export const industryPages: IndustryPage[] = [
       { title: "Lobbies, corridors and common areas", body: "4-in-1 cleaning robots switch between carpet and hard floor and clean around visitors." },
       { title: "Mail and parcel delivery", body: "FlashBot takes the lift and delivers to floors and offices in secure compartments." },
       { title: "Campus and park grounds", body: "Electric robotic mowers cut and collect on schedule across campuses, parks and sports fields." },
-      { title: "Patrols and inspection", body: "Quadruped robots patrol perimeters and inspect plant rooms where wheels can't go." },
     ],
     recommended: [
       { robot: "cc1", why: "Scrubbing, sweeping, vacuuming and dust mopping in one robot for mixed floors." },

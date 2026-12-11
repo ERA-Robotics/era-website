@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, pageMetadata, siteUrl } from "@/components/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Commercial Cleaning, Delivery & Industrial Robots",
   description:
-    "PUDU commercial cleaning, service and delivery, industrial and pallet robots, robotic mowers and quadruped robots, supplied and supported across Australia and NZ.",
+    "PUDU commercial cleaning, service and delivery, industrial and pallet robots, and robotic mowers, supplied and supported across Australia and NZ.",
   path: "/products",
 });
 
@@ -394,31 +394,6 @@ const outdoorProducts: Product[] = [
   },
 ];
 
-const generalProducts: Product[] = [
-  {
-    id: "d5",
-    name: "D5 Series",
-    eyebrow: "Industrial quadruped robot",
-    title: "A four-legged robot for places wheels can't go.",
-    description:
-      "An industry-grade autonomous quadruped for inspection, security and logistics, with voice and gesture control.",
-    image: "/products/d5.webp",
-    imageAlt: "PUDU D5 industrial autonomous quadruped robot",
-    features: [
-      "360° perception with dual 3D LiDAR",
-      "Climbs 25 cm steps and 30° slopes",
-      "IP67, operates from -20°C to 55°C",
-      "Add-ons for inspection and delivery",
-    ],
-    applications: [
-      "Security patrols",
-      "Site inspection",
-      "Logistics",
-      "Research",
-    ],
-    tone: "violet",
-  },
-];
 
 function ProductShowcase({
   product,
@@ -511,7 +486,6 @@ const allProducts: Product[] = [
   ...serviceProducts,
   ...industrialProducts,
   ...outdoorProducts,
-  ...generalProducts,
 ];
 
 const productListJsonLd = {
@@ -536,7 +510,7 @@ export default function ProductsPage() {
         label="ERA Robotics product portfolio"
         muted="Robotics built"
         title="for real operations."
-        description="From autonomous commercial cleaning to secure building delivery, industrial logistics, mowing and quadruped robots."
+        description="From autonomous commercial cleaning to secure building delivery, industrial logistics and robotic mowing."
       />
 
       <nav className="subnav" aria-label="Product categories">
@@ -545,7 +519,6 @@ export default function ProductsPage() {
           <a href="#service-delivery">Service</a>
           <a href="#industrial-delivery">Industrial</a>
           <a href="#outdoor">Outdoor</a>
-          <a href="#general-robotics">Quadruped</a>
         </div>
       </nav>
 
@@ -630,17 +603,6 @@ export default function ProductsPage() {
         ))}
       </ProductLine>
 
-      <ProductLine
-        id="general-robotics"
-        title="05 · General-purpose robotics"
-        statement="Legged robots for rough terrain."
-        muted="Quadruped platforms for inspection, security and logistics in all weather."
-        mist
-      >
-        {generalProducts.map((product, index) => (
-          <ProductShowcase key={product.id} product={product} index={index} reverse />
-        ))}
-      </ProductLine>
 
     </main>
   );

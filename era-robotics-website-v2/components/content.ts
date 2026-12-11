@@ -5,8 +5,7 @@ export const productLines = [
     title: "Autonomous cleaning",
     body: "Scrubbing, sweeping, vacuuming and mopping robots for retail, healthcare, education, hospitality and large industrial floors.",
     models: "ET1 · CC1 Series · SH1 · MT1 Series · BG1 Series",
-    image: "/scenes/cc1-supermarket.webp",
-    imageAlt: "PUDU CC1 cleaning robot working in a supermarket aisle",
+    image: "/products/cc1-pro.webp",
   },
   {
     id: "service-delivery",
@@ -14,8 +13,7 @@ export const productLines = [
     title: "Service & delivery",
     body: "Food, item and secure multi-floor delivery robots that work alongside staff in hotels, restaurants, hospitals and retail.",
     models: "BellaBot · KettyBot Pro · PuduBot 2 · HolaBot · FlashBot",
-    image: "/scenes/flashbot-lobby.webp",
-    imageAlt: "PUDU FlashBot delivery robots in a building lift lobby",
+    image: "/products/bellabot-pro.webp",
   },
   {
     id: "industrial-delivery",
@@ -23,8 +21,7 @@ export const productLines = [
     title: "Industrial transport",
     body: "Autonomous material movement and pallet handling for factories, warehouses and distribution centres, with payloads up to 2 tonnes.",
     models: "T300 · T600 Series · MP2000",
-    image: "/scenes/mp2000-warehouse.webp",
-    imageAlt: "PUDU MP2000 autonomous pallet robots in a warehouse",
+    image: "/products/t300.webp",
   },
   {
     id: "outdoor",
@@ -32,17 +29,7 @@ export const productLines = [
     title: "Robotic mowing",
     body: "Electric robotic mowers that cut, collect and move between zones on their own, for campuses, parks, golf courses and sports fields.",
     models: "GT3 · GT5 · GT7",
-    image: "/scenes/gt-golf-fleet.webp",
-    imageAlt: "PUDU GT Series robotic mowers on a golf course",
-  },
-  {
-    id: "general-robotics",
-    label: "General-purpose robotics",
-    title: "Quadruped robots",
-    body: "All-weather legged robots for inspection, security patrols and logistics where wheels can't go.",
-    models: "D5 Series",
-    image: "/scenes/d5-forest.webp",
-    imageAlt: "PUDU D5 quadruped robot on a forest trail",
+    image: "/products/gt-series.webp",
   },
 ];
 

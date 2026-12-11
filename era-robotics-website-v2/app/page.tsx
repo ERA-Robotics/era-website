@@ -91,7 +91,7 @@ export default function Home() {
                   <span className="index">/0.{index + 1} · {line.models}</span>
                 </div>
                 <div className="row-visual">
-                  <Image className="scene-thumb" src={line.image} alt={line.imageAlt} width={640} height={400} sizes="(max-width: 1080px) 0px, 30vw" />
+                  <Image src={line.image} alt={line.title} width={400} height={400} />
                 </div>
                 <h3 className="row-title">{line.title}</h3>
               </Link>
