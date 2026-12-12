@@ -19,16 +19,19 @@ const deployments = [
     industry: "Pharmaceutical manufacturing",
     title: "Autonomous cleaning in a controlled production environment.",
     robot: "CC1",
+    scene: "/deployments/cc1-water-station.webp",
   },
   {
     industry: "Public museum",
     title: "Consistent cleaning across high-traffic visitor spaces.",
     robot: "CC1",
+    scene: "/deployments/cc1-pair-store.webp",
   },
   {
     industry: "Premium hotel",
     title: "Autonomous vacuuming designed around the guest experience.",
     robot: "MT1 Vac",
+    scene: "/deployments/mt1-vac-carpet.webp",
   },
 ];
 
@@ -107,6 +110,10 @@ export default function Home() {
           <div className="rows">
             {deployments.map((deployment, index) => (
               <Link href="/deployments" className="row row-compact" key={deployment.industry}>
+                {/* Small screens only: illustrative PUDU photo of the same model, never the client's site. */}
+                <div className="row-photo" aria-hidden="true">
+                  <Image src={deployment.scene} alt="" width={800} height={600} sizes="92vw" />
+                </div>
                 <div className="row-copy">
                   <span className="label">{deployment.industry}</span>
                   <span className="index">/0.{index + 1} · {deployment.robot}</span>
@@ -115,6 +122,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <p className="scene-note row-photo-note">Illustrative PUDU product photos, not the clients&apos; sites.</p>
         </div>
       </section>
 

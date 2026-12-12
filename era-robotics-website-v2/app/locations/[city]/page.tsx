@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,6 +41,7 @@ export default async function CityPage({ params }: Props) {
   const path = `/locations/${city.slug}`;
   const isAustralia = city.country === "AU";
   const countryName = isAustralia ? "Australia" : "New Zealand";
+  const leadIndustry = getIndustry(city.sectors[0].industry)!;
 
   return (
     <main>
@@ -95,6 +97,16 @@ export default async function CityPage({ params }: Props) {
           <div>
             <p className="label">{city.name} · {isAustralia ? city.region : countryName}</p>
             <h2 className="heading-lg" style={{ marginTop: 24 }}>{city.localTitle}</h2>
+            <div className="landing-media" style={{ marginTop: 40 }}>
+              <Image
+                src={leadIndustry.image}
+                alt={`PUDU robot at work in ${leadIndustry.short.toLowerCase()}`}
+                width={1200}
+                height={900}
+                sizes="(max-width: 760px) 92vw, 46vw"
+                priority
+              />
+            </div>
           </div>
           <div className="body" style={{ fontSize: 17 }}>
             {city.local.map((paragraph) => (
