@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import SectionHead from "@/components/SectionHead";
 import PageHero from "@/components/PageHero";
@@ -66,6 +67,15 @@ export default function AboutPage() {
             <h2 className="heading-lg" style={{ marginTop: 24 }}>
               We turn robots into working parts of your operation.
             </h2>
+            <div className="landing-media" style={{ marginTop: 40 }}>
+              <Image
+                src="/deployments/pudu-fleet.webp"
+                alt="PUDU commercial robot range"
+                width={1200}
+                height={900}
+                sizes="(max-width: 760px) 92vw, 46vw"
+              />
+            </div>
           </div>
           <div className="body" style={{ fontSize: 17 }}>
             <p>

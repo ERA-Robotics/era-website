@@ -804,3 +804,35 @@ a.tile:hover .arrow { transform: translate(3px, -3px); }
 .case-photo .robot-tag strong { color: #fff; }
 .scene-note { margin-top: 10px; color: var(--ink-muted); font-size: 12px; }
 @media (max-width: 760px) { .case-media-wrap { position: relative; top: 0; } }
+
+/* ---------- Mobile: imagery earlier, less wall of text ---------- */
+.row-photo, .row-photo-note { display: none; }
+@media (max-width: 760px) {
+  .section { padding: 64px 0; }
+  .page-hero { padding: 120px 0 48px; }
+  .page-hero .lead { margin-top: 24px; font-size: 1rem; }
+  .statement { font-size: 1.6rem; line-height: 1.15; }
+  .intro-block { padding-top: 36px; }
+
+  /* Home "What we deploy": product cut-out beside the title */
+  .rows .row:not(.row-compact) { grid-template-columns: minmax(0, 1fr) 112px; grid-template-areas: "title visual" "copy copy"; gap: 12px 16px; align-items: center; }
+  .rows .row:not(.row-compact) .row-title { grid-area: title; }
+  .rows .row:not(.row-compact) .row-visual { display: flex; grid-area: visual; justify-content: flex-end; }
+  .rows .row:not(.row-compact) .row-visual img { width: 112px; }
+  .rows .row:not(.row-compact) .row-copy { grid-area: copy; }
+  .rows .row:not(.row-compact) .row-copy .index { margin-top: 16px; }
+  .row { padding: 32px 0; }
+
+  /* Home "Proof in the field": photo on top */
+  .row-photo { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #1f2427; order: -2; }
+  .row-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .row-photo-note { display: block; }
+
+  /* Products: photo first, smaller, capabilities only */
+  .product { gap: 24px; padding: 48px 0; }
+  .product .product-media, .product.reverse .product-media { order: -1; aspect-ratio: 4 / 3; }
+  .product .entry-lists { grid-template-columns: 1fr; margin-top: 20px; }
+  .product .entry-lists > div:nth-child(2) { display: none; }
+  .product h4 { margin-top: 20px; }
+  .product .arrow-link { margin-top: 24px; }
+}
