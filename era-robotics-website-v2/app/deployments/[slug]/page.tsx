@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             mainEntityOfPage: `${siteUrl}${path}`,
             author: { "@id": organizationId },
             publisher: { "@id": organizationId },
-            about: { "@type": "Product", name: `PUDU ${deployment.robot}`, brand: { "@type": "Brand", name: "PUDU" } },
+            about: { "@type": "Thing", name: `PUDU ${deployment.robot}`, url: `${siteUrl}/products` },
             ...(cs.location ? { contentLocation: { "@type": "Place", name: cs.location } } : {}),
           }}
         />
